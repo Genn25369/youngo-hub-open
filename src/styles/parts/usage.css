@@ -1,0 +1,146 @@
+/* Admin usage page: figures, a stacked daily chart and plain tables. */
+.usageFigures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+.usageFigure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.usageFigure strong {
+  font-size: var(--text-display);
+  line-height: 1.1;
+}
+
+.usageChartTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.usageLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--text-caption);
+  color: var(--text-2);
+}
+
+.usageLegend span::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+
+.usageLegend [data-series='returning']::before,
+.usageBar [data-series='returning'] {
+  background: var(--chart-returning);
+}
+
+.usageLegend [data-series='new']::before,
+.usageBar [data-series='new'] {
+  background: var(--chart-new);
+}
+
+.usagePlot {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.usageAxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 2ch;
+  font-size: var(--text-caption);
+  line-height: 1;
+  text-align: right;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.usageBars {
+  display: flex;
+  flex: 1;
+  height: 180px;
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.usageBar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 1px;
+}
+
+.usageBar[data-picked] {
+  background: var(--bg-raised);
+}
+
+.usageBar span {
+  width: 100%;
+  max-width: 24px;
+  min-height: 2px;
+}
+
+.usageBar span:first-child {
+  border-radius: 4px 4px 0 0;
+}
+
+.usageDays {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--space-1) 0 0 calc(2ch + var(--space-2));
+}
+
+.usageDetails {
+  margin-top: var(--space-3);
+}
+
+.usageDetails summary {
+  min-height: 44px;
+  line-height: 44px;
+  cursor: pointer;
+}
+
+.usageTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.usageTable th,
+.usageTable td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.usageTable th:first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.usageTable tbody th {
+  font-weight: 400;
+}
+
+.usageTable tbody tr:last-child > * {
+  border-bottom: 0;
+}

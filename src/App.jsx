@@ -5,6 +5,7 @@ import { useChristmas } from './lib/season.js'
 import { AccessGate } from './components/AccessGate.jsx'
 import { AccountProvider, useAccount } from './lib/accountContext.jsx'
 import { usePath, navigate, replace } from './lib/router.js'
+import { useUsage } from './lib/usage.js'
 import { lazy, Suspense, useEffect } from 'react'
 import { A, Empty, Skeletons, PageHeader } from './components/ui.jsx'
 import { TbCompass as Compass, TbLock as Lock } from 'react-icons/tb'
@@ -132,6 +133,10 @@ const AdminTaskforces = lazyPage(
   () => import('./pages/AdminTaskforces.jsx'),
   'AdminTaskforces',
 )
+const AdminUsage = lazyPage(
+  () => import('./pages/AdminUsage.jsx'),
+  'AdminUsage',
+)
 const VerifiedMembers = lazyPage(
   () => import('./pages/VerifiedMembers.jsx'),
   'VerifiedMembers',
@@ -239,6 +244,7 @@ const ROUTES = [
   [/^\/ngo$/, NgoPortal],
   [/^\/admin$/, Admin],
   [/^\/admin\/taskforces$/, AdminTaskforces],
+  [/^\/admin\/usage$/, AdminUsage],
   [/^\/membership\/appeal$/, MembershipAppeal],
   [/^\/$/, Home],
   [/^\/calendar\/(.+)$/, EventDetail],
@@ -370,6 +376,8 @@ function AppRoutes() {
   const { Page, slug, extra } = routeFor(path)
 
   const verified = Boolean(account?.isVerified)
+
+  useUsage(path, account?.id)
 
   useEffect(() => {
     // Send new, unverified accounts from the home route to onboarding.
