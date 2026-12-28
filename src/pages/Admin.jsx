@@ -59,12 +59,29 @@ const SORT_OPTIONS = [
   { value: 'oldest', label: 'Oldest first' },
   { value: 'name', label: 'Name A–Z' },
   { value: 'recent_login', label: 'Recently signed in' },
+  { value: 'recent_active', label: 'Recently active' },
 ]
 const TEAM_ROLES = [
   'membership_team',
   'gys_policy_team',
   ...WEBSITE_PERMISSIONS,
 ].map((role) => [role, TEAM_LABELS[role]])
+
+const dayText = (value) =>
+  new Date(value).toLocaleDateString('en-GB', {
+    timeZone: 'UTC',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+
+function activityText(account) {
+  if (account.lastActiveOn)
+    return `Last active ${dayText(account.lastActiveOn)}`
+  if (account.lastLoginAt)
+    return `Last signed in ${dayText(account.lastLoginAt)}`
+  return 'Never signed in'
+}
 
 function labelFor(options, value) {
   return options.find((option) => option.value === value)?.label || value
@@ -405,6 +422,9 @@ export function Admin() {
         <a href="#wg-contact-messages" className="btn btn-secondary btn-sm">
           Contact messages
         </a>
+        <A href="/admin/usage" className="btn btn-secondary btn-sm">
+          Usage
+        </A>
       </nav>
 
       <div className="catalogTools adminTools">
@@ -484,6 +504,7 @@ export function Admin() {
                     .join(' · ')}
                   {!account.country && !account.region && 'Location not set'}
                 </p>
+                <p className="metaMuted">{activityText(account)}</p>
                 <div className="adminAccountFooter">
                   <Button
                     sm

@@ -149,6 +149,7 @@ const ACCOUNT_SORTS = {
   oldest: 'created_at ASC',
   name: 'name ASC, email ASC',
   recent_login: 'last_login_at DESC NULLS LAST, created_at DESC',
+  recent_active: 'last_active_on DESC NULLS LAST, created_at DESC',
 }
 
 function pageNumber(value, fallback, max) {
@@ -226,7 +227,8 @@ export async function queryAccountsForAdmin({
               nationality, course_passed_at, course_score, verified_at,
               membership_track, constituency_work_status, hub_access_status, membership_status,
               onboarding_cohort, renewal_due_at, membership_ended_at, membership_end_reason,
-              created_at, last_login_at, phone, email_verified_at
+              created_at, last_login_at, phone, email_verified_at,
+              last_active_on::text AS last_active_on
        FROM hub_accounts
        ${filter}
        ORDER BY ${ACCOUNT_SORTS[cleanSort]}
@@ -234,7 +236,11 @@ export async function queryAccountsForAdmin({
       [...values, cleanPageSize, (currentPage - 1) * cleanPageSize],
     )
     return {
-      items: rows.map(publicAccount),
+      // Added here, not in publicAccount, so it stays out of audit snapshots.
+      items: rows.map((row) => ({
+        ...publicAccount(row),
+        lastActiveOn: row.last_active_on,
+      })),
       total,
       page: currentPage,
       pageSize: cleanPageSize,

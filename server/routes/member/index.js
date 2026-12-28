@@ -29,6 +29,7 @@ import { router as youngo2027 } from './youngo2027.js'
 import { router as taskforces } from './taskforces.js'
 import { router as policies } from './policies.js'
 import { router as actionPoints } from './actionPoints.js'
+import { router as usage } from './usage.js'
 
 export const memberRouter = Router()
 
@@ -74,3 +75,4 @@ memberRouter.use(youngo2027)
 memberRouter.use(taskforces)
 memberRouter.use(policies)
 memberRouter.use(actionPoints)
+memberRouter.use(usage)

@@ -21,6 +21,7 @@ import { refreshWgSettings } from './lib/store.js'
 import { createErrorMonitor } from './lib/errorMonitoring.js'
 import { gysSiteHandler } from './lib/gysSite.js'
 import { posterHandler } from './lib/media.js'
+import { countActions } from './lib/usage.js'
 
 const CONSULTATION_CSP = [
   "default-src 'self'",
@@ -167,6 +168,7 @@ export function createApp({
     }
     next()
   })
+  app.use('/api', countActions())
   app.use('/api/agent/v1', agentGatewayRouter)
   app.use('/api/agent/v1/briefings', agentBriefingsRouter)
   app.use('/api/platform', platformRouter)

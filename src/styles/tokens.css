@@ -106,6 +106,8 @@
   --font-display: var(--font-ui);
   --font-mono: var(--font-ui);
   --calendar-gys: #6d28d9;
+  --chart-returning: #00794f;
+  --chart-new: #7c5cd6;
   --calendar-coordination: #4338ca;
   --landing-canvas: var(--bg-page);
   --landing-surface: var(--bg-card);
@@ -198,6 +200,8 @@
   --overlay: rgba(0, 0, 0, 0.68);
   --glow-accent: none;
   --calendar-gys: #c4b5fd;
+  --chart-returning: #2b9e74;
+  --chart-new: #9a7bea;
   --calendar-coordination: #a5b4fc;
   --landing-canvas: var(--bg-page);
   --landing-surface: var(--bg-card);
