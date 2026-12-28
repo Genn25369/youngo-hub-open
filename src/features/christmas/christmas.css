@@ -1,0 +1,459 @@
+/* Christmas effects, loaded only while a member has the season switched on.
+   Colours come from tokens.css. This is the one stylesheet allowed to loop an
+   animation (tests/christmas.test.js); reduced motion stops it in tokens.css. */
+
+/* Lets the snow sit above the page background and below everything else. */
+.shell[data-season='christmas'] {
+  isolation: isolate;
+}
+
+.christmasSnow,
+.christmasFlurry {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.christmasSnow {
+  z-index: -1;
+  color: var(--christmas-flake);
+}
+
+.christmasFlurry {
+  z-index: -1;
+  color: var(--christmas-snow-shade);
+  animation: christmasGust 3.2s ease-in both;
+}
+
+@keyframes christmasGust {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Lights ---------- */
+
+.christmasLights {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.christmasLights.is-down {
+  position: fixed;
+  z-index: 3;
+  top: 0;
+  /* Starts at the sidebar's edge (width set in hub-polish.css) and stays inside
+     the page margin, which is never narrower than 24px. */
+  left: clamp(216px, 17.5vw, 244px);
+  width: 22px;
+  height: 100dvh;
+}
+
+.christmasLights.is-across {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 24px;
+}
+
+/* The phone lights hang inside the bar, so pages never scroll under them. */
+.shell[data-season='christmas'] .topbar {
+  padding-bottom: 28px;
+}
+
+@media (max-width: 900px) {
+  .christmasLights.is-down {
+    display: none;
+  }
+}
+
+.christmasWire {
+  fill: none;
+  stroke: var(--christmas-wire);
+  stroke-width: 1.5;
+}
+
+.christmasBulb {
+  fill: var(--bulb);
+  animation: christmasTwinkle 3.6s ease-in-out infinite;
+}
+
+.christmasBulb.is-berry {
+  --bulb: var(--christmas-berry);
+}
+
+.christmasBulb.is-gold {
+  --bulb: var(--christmas-gold);
+  animation-delay: -0.9s;
+}
+
+.christmasBulb.is-pine {
+  --bulb: var(--christmas-pine);
+  animation-delay: -1.8s;
+}
+
+.christmasBulb.is-ice {
+  --bulb: var(--christmas-ice);
+  animation-delay: -2.7s;
+}
+
+.christmasBulbGlow {
+  opacity: 0.22;
+}
+
+.christmasBulbCap {
+  fill: var(--christmas-wire);
+}
+
+@keyframes christmasTwinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.hatRed {
+  fill: var(--christmas-berry);
+}
+
+.hatTrim {
+  fill: var(--christmas-snow);
+  stroke: var(--christmas-snow-shade);
+  stroke-width: 0.8;
+}
+
+/* ---------- Settled snow ---------- */
+
+.shell[data-season='christmas'] .homeAgenda :is(.needsCard, .railPanel) {
+  position: relative;
+}
+
+.shell[data-season='christmas']
+  .homeAgenda
+  :is(.needsCard, .railPanel)::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 6px;
+  right: 6px;
+  height: 14px;
+  pointer-events: none;
+  background: linear-gradient(
+    var(--christmas-snow) 55%,
+    var(--christmas-snow-shade)
+  );
+  --drift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='14'%3E%3Cpath d='M0 5C14 1 28 1 42 4S74 1 92 2S128 6 150 5V9C142 9 139 13 132 13S122 9 112 9S98 12 90 12S78 9 68 9S54 14 46 14S34 9 24 9S10 11 0 9Z'/%3E%3C/svg%3E");
+  mask:
+    linear-gradient(
+      to right,
+      transparent,
+      black 14px calc(100% - 14px),
+      transparent
+    ),
+    var(--drift) repeat-x;
+  mask-composite: intersect;
+}
+
+/* ---------- Sleigh ---------- */
+
+/* The sleigh has its own strip of sky above the date and title, so it never
+   crosses any text. */
+.homeAgendaHeader:has(> .sleighTrack) {
+  position: relative;
+  padding-top: 68px;
+}
+
+.sleighTrack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sleigh {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  --sleigh-length: 234px;
+  width: var(--sleigh-length);
+  animation: sleighRide 22s linear 700ms infinite both;
+}
+
+/* Same drawing scale, with room for the New Year greeting behind. */
+.sleigh.has-pennant {
+  --sleigh-length: 333px;
+}
+
+@media (max-width: 640px) {
+  .homeAgendaHeader:has(> .sleighTrack) {
+    padding-top: 34px;
+  }
+
+  .sleighTrack {
+    height: 32px;
+  }
+
+  .sleigh {
+    top: 1px;
+    --sleigh-length: 130px;
+  }
+
+  .sleigh.has-pennant {
+    --sleigh-length: 185px;
+  }
+}
+
+/* Paused off to the left until the strip scrolls into view. */
+.sleighTrack:not(.is-flying) :is(.sleigh, .lobsterTail) {
+  animation-play-state: paused;
+}
+
+/* A 7 second flight, then a 15 second break before the next one. */
+@keyframes sleighRide {
+  0% {
+    left: calc(-16px - var(--sleigh-length));
+    transform: translateY(4px) rotate(-3deg);
+  }
+  9.5% {
+    transform: translateY(-2px) rotate(-1deg);
+  }
+  17.5% {
+    transform: translateY(3px) rotate(2deg);
+  }
+  31.8%,
+  100% {
+    left: calc(100% + 20px);
+    transform: translateY(-2px) rotate(-3deg);
+  }
+}
+
+.sleighBody {
+  fill: var(--christmas-pine);
+}
+
+.sleighRunner,
+.sleighRein,
+.sleighTrim,
+.lobsterHarness,
+.santaBelt {
+  fill: none;
+  stroke: var(--christmas-gold);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.sleighRein,
+.sleighTrim {
+  stroke-width: 1.4;
+}
+
+.santaBelt {
+  stroke: var(--christmas-ink);
+  stroke-width: 3.5;
+  stroke-linecap: butt;
+}
+
+.lobsterShell {
+  fill: var(--christmas-berry);
+}
+
+.lobsterFar {
+  fill: var(--christmas-berry-deep);
+}
+
+.lobsterLine,
+.lobsterSeam {
+  fill: none;
+  stroke: var(--christmas-berry-deep);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.lobsterEye {
+  fill: var(--christmas-snow);
+  stroke: var(--christmas-berry-deep);
+  stroke-width: 0.8;
+}
+
+.lobsterPupil {
+  fill: var(--christmas-ink);
+}
+
+.pennant {
+  fill: var(--christmas-berry);
+  stroke: var(--christmas-gold);
+  stroke-width: 1.4;
+}
+
+.pennantText {
+  fill: var(--christmas-pennant-ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Tails paddle all the way. */
+.lobsterTail {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: lobsterPaddle 280ms ease-in-out infinite alternate;
+}
+
+@keyframes lobsterPaddle {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+.gift.is-gold {
+  fill: var(--christmas-gold);
+}
+
+.gift.is-ice {
+  fill: var(--christmas-ice);
+}
+
+.gift.is-pine {
+  fill: var(--christmas-pine);
+}
+
+.gift.is-berry {
+  fill: var(--christmas-berry);
+}
+
+.giftRibbon {
+  fill: none;
+  stroke: var(--christmas-berry);
+  stroke-width: 1.8;
+}
+
+.giftRibbon.is-ice {
+  stroke: var(--christmas-snow);
+}
+
+.giftRibbon:is(.is-berry, .is-pine) {
+  stroke: var(--christmas-gold);
+}
+
+/* ---------- Twelve gifts ---------- */
+
+/* The rail is taller with the gifts in it, so it scrolls with the page. */
+.homeAgendaRail:has(> .twelveGifts) {
+  position: static;
+}
+
+.twelveGifts {
+  gap: var(--space-3);
+}
+
+.giftGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.giftButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  width: 100%;
+  min-height: 60px;
+  padding: var(--space-1) 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--text-caption);
+  cursor: pointer;
+}
+
+.giftButton svg {
+  width: 32px;
+  height: 34px;
+  overflow: visible;
+}
+
+.giftButton:disabled {
+  cursor: default;
+}
+
+.giftButton:disabled svg {
+  opacity: 0.45;
+}
+
+.giftButton:not(:disabled):hover {
+  background: var(--bg-raised);
+}
+
+.giftButton.is-ready {
+  border-color: var(--accent);
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.giftButton[aria-pressed='true'] {
+  border-color: var(--border-strong);
+  background: var(--bg-raised);
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.giftPeek {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: giftPeek 420ms ease-out both;
+}
+
+@keyframes giftPeek {
+  from {
+    transform: translateY(12px) scaleY(0.4);
+  }
+  60% {
+    transform: translateY(-3px) scaleY(1.08);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.giftNote p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+
+.giftNote strong {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--text-1);
+}
+
+.giftNote .btn {
+  margin-top: var(--space-3);
+}
+
+.snowyLobster {
+  width: 132px;
+  height: 91px;
+}

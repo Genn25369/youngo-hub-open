@@ -1,0 +1,124 @@
+{
+  "fixtureOnly": true,
+  "notice": "Synthetic implementation fixture. Not an official record, actor position, deadline, mandate or YOUNGO process.",
+  "tracks": [
+    {
+      "id": "fixture-track-resilience",
+      "slug": "fixture-community-resilience",
+      "topic": "Synthetic community resilience topic",
+      "workingGroupSlugs": ["fixture-working-group"],
+      "published": true
+    }
+  ],
+  "agendaItems": [
+    {
+      "id": "fixture-agenda-alpha-5",
+      "body": "Fixture Body",
+      "session": "Synthetic Session Alpha",
+      "item": "5",
+      "title": "Synthetic agenda item",
+      "trackIds": ["fixture-track-resilience"]
+    },
+    {
+      "id": "fixture-agenda-beta-7",
+      "body": "Fixture Body",
+      "session": "Synthetic Session Beta",
+      "item": "7",
+      "title": "Synthetic renumbered agenda item",
+      "trackIds": ["fixture-track-resilience"],
+      "lineageFrom": ["fixture-agenda-alpha-5"]
+    }
+  ],
+  "documents": [
+    {
+      "id": "fixture-document-brief",
+      "sourceUrl": "https://example.invalid/fixture/brief.pdf",
+      "sourceIdentifier": "FIXTURE-BRIEF-1",
+      "language": "en",
+      "documentStatus": "informal",
+      "statusVerified": false,
+      "versions": [
+        {
+          "id": "fixture-version-v1",
+          "contentHash": "sha256:fixture-version-one",
+          "publishedAt": null,
+          "retrievedAt": "2026-08-01T09:00:00Z",
+          "extraction": {
+            "method": "fixture-text",
+            "version": "1",
+            "confidence": 1
+          },
+          "originalReference": "fixture://brief/v1"
+        },
+        {
+          "id": "fixture-version-v2",
+          "contentHash": "sha256:fixture-version-two",
+          "publishedAt": null,
+          "retrievedAt": "2026-08-02T09:00:00Z",
+          "supersedesVersionId": "fixture-version-v1",
+          "extraction": {
+            "method": "fixture-text",
+            "version": "1",
+            "confidence": 0.72
+          },
+          "originalReference": "fixture://brief/v2"
+        }
+      ],
+      "health": {
+        "lastSuccessfulCheckAt": "2026-08-02T09:00:00Z",
+        "lastAttemptAt": "2026-08-03T09:00:00Z",
+        "lastAttemptStatus": "failed",
+        "coverageState": "stale",
+        "safeDiagnostic": "Synthetic upstream timeout"
+      }
+    }
+  ],
+  "calls": [
+    {
+      "id": "fixture-call-date-only",
+      "trackIds": ["fixture-track-resilience"],
+      "mandate": "Synthetic mandate for schema and UI testing only",
+      "eligibility": "Unverified synthetic eligibility",
+      "submittingChannel": null,
+      "sourceVersionId": "fixture-version-v2",
+      "status": "unverified",
+      "externalDeadline": {
+        "date": "2026-10-15",
+        "precision": "date",
+        "time": null,
+        "timezone": null
+      }
+    }
+  ],
+  "actors": [
+    {
+      "id": "fixture-group",
+      "name": "Synthetic Negotiating Group",
+      "type": "negotiating_group"
+    },
+    { "id": "fixture-party", "name": "Synthetic Party", "type": "party" }
+  ],
+  "affiliations": [
+    {
+      "groupActorId": "fixture-group",
+      "memberActorId": "fixture-party",
+      "sourceVersionId": "fixture-version-v1",
+      "validFrom": "2026-08-01"
+    }
+  ],
+  "positionClaims": [
+    {
+      "id": "fixture-group-claim",
+      "actorId": "fixture-group",
+      "issue": "Synthetic resilience question",
+      "stance": "Synthetic wording used only to test attribution",
+      "conditions": "None asserted outside this fixture",
+      "evidenceCategory": "direct",
+      "sourceVersionId": "fixture-version-v1",
+      "location": { "page": 1, "paragraph": "fixture-1" },
+      "reviewer": "synthetic-fixture-reviewer",
+      "verificationCaveat": "Fixture only; not verified external evidence.",
+      "published": true
+    }
+  ]
+}

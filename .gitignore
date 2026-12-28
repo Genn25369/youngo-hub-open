@@ -1,0 +1,63 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+data/og/
+youngo-documents/
+
+# Only reviewed public catalogues belong in version control. Runtime stores
+# include accounts, tokens, member profiles, notifications, queries and audits.
+
+data/*.json
+!data/fixtures.json
+!data/resource-hub.json
+!data/resource-import.json
+*.local
+.local/
+.local-demo/
+.wwebjs_cache/
+data/research/
+.claude/
+.codex-vault/
+.cursor/
+
+# Documentation, AI notes, and reference material stay outside the source tree.
+
+*.[mM][dD]
+*.[mM][dD][xX]
+*.[mM][aA][rR][kK][dD][oO][wW][nN]
+docs/
+openspec/
+!mcp-maintainers/README.md
+scripts/docs/
+
+# Approved collective-brain handoff. Other Markdown and docs/ stay ignored.
+!specs/collective-brain/
+!specs/collective-brain/**
+!specs/collective-brain/**/*.md
+!specs/collective-brain/**/*.MD
+!specs/representation/
+!specs/representation/**
+!specs/representation/**/*.md
+!specs/representation/**/*.MD
+scripts/research/
+scripts/tmp/
+
+# Local review output and caches.
+coverage/
+test-results/
+playwright-report/
+*.log
+*.tsbuildinfo
+
+# managed
+
+**.data.json
+**.node-persist**
+**_IGNORE_**
+
+# end managed
+
+.vercel
+.neon

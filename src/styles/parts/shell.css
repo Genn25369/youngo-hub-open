@@ -1,0 +1,2779 @@
+/* App shell, sidebar, profile and directory structure.
+   Colours come from tokens.css variables only. */
+
+/* ── Shell ─────────────────────────────────────────── */
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 20px 12px 16px;
+  border-right: 1px solid var(--border);
+  background: var(--bg-card);
+  overflow-y: auto;
+}
+
+.sidebarBrandRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  padding: 2px 4px 14px 10px;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.brandLockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brandLogoPlate {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: var(--radius-chip);
+  background: var(--brand-surface);
+  /* Define the plate edge so it doesn't vanish white-on-near-white in light. */
+  border: 1px solid var(--border);
+}
+
+.brandLogoPlate img {
+  display: block;
+  height: 30px;
+  object-fit: contain;
+}
+
+.brandLockupPlain .brandLogoPlate {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.brandLockup[data-brand='hub'] .brandLogoPlate img {
+  width: 142px;
+}
+
+/* The hat rises above the usual logo box, so the letters stay where they were. */
+.brandLockup[data-brand='hub'] .brandLogoPlate img.is-christmas {
+  height: auto;
+  margin: -7px 0 0;
+}
+
+.shell .sidebar .brandLogoPlate img.is-christmas {
+  margin: -8px 0 0;
+}
+
+.brandLockup[data-brand='youngo'] .brandLogoPlate img {
+  width: 103px;
+}
+
+/* Dark mode draws the logo with light lettering, straight on the page, so the
+   light plate behind it goes away. Both drawings are in the page and CSS picks
+   one from html[data-theme], which is set before the first paint. */
+.brandLogoPlate img.brandLogoDark,
+.themedLogo img.brandLogoDark {
+  display: none;
+}
+
+[data-theme='dark'] .brandLogoPlate img.brandLogoLight,
+[data-theme='dark'] .themedLogo img.brandLogoLight {
+  display: none;
+}
+
+[data-theme='dark'] .brandLogoPlate img.brandLogoDark,
+[data-theme='dark'] .themedLogo img.brandLogoDark {
+  display: block;
+}
+
+[data-theme='dark'] .brandLogoPlate,
+[data-theme='dark'] .shell .brandLogoPlate,
+[data-theme='dark'] .platformLanding .brandLogoPlate {
+  background: transparent;
+  border-color: transparent;
+}
+
+/* The constituency landing preview is always light, whatever the theme. */
+[data-theme='dark'] .platformLandingV2 .brandLogoPlate img.brandLogoLight {
+  display: block;
+}
+
+[data-theme='dark'] .platformLandingV2 .brandLogoPlate img.brandLogoDark {
+  display: none;
+}
+
+[data-theme='dark'] .platformLandingV2 .brandLogoPlate {
+  background: var(--brand-surface);
+  border-color: var(--border);
+}
+
+.themedLogo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.fbLinkBrand .themedLogo img {
+  width: auto;
+  height: 28px;
+}
+
+.skipLink {
+  position: fixed;
+  left: 12px;
+  top: calc(8px + env(safe-area-inset-top));
+  z-index: 500;
+  /* Park fully above the status bar. A fixed -160% offset is not enough once
+     top includes the iPhone safe-area inset — the control then peeks under
+     the clock. */
+  transform: translateY(calc(-100% - 8px - env(safe-area-inset-top)));
+  padding: 9px 12px;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+}
+
+.navSection {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--text-3);
+  padding: 8px 10px 5px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: var(--radius-control);
+  color: var(--text-1);
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 42px;
+  border: 0;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  text-align: left;
+}
+
+.navItem > svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.navItem:hover {
+  background: var(--bg-raised);
+  color: var(--text-1);
+}
+
+.navItem.active {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-left-color: var(--accent);
+  border-radius: var(--radius-control);
+}
+
+.sidebarSearch {
+  min-height: 42px;
+  margin: 2px 0 4px;
+  border: 1px solid var(--border-strong);
+  border-left-width: 1px;
+  background: var(--bg-raised);
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.sidebarSearch:hover,
+.sidebarSearch:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+}
+
+.accountChip:hover,
+.accountChip.active {
+  background: var(--accent-tint);
+}
+
+.accountNameRow {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.accountChipHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.accountChipArrow {
+  flex: 0 0 auto;
+  color: var(--text-3);
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+.accountChip:hover .accountChipArrow,
+.accountChip:focus-visible .accountChipArrow {
+  transform: translateX(2px);
+  color: var(--accent);
+}
+
+.accountVerified {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.sidebarFooter {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.themeControl {
+  min-width: 0;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-card);
+}
+
+.themeControlLabel {
+  color: var(--text-2);
+  font-size: var(--text-caption);
+  font-weight: 600;
+}
+
+.themeControlOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.themeControlOption {
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-card);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.themeControlOption > svg {
+  flex-shrink: 0;
+}
+
+.christmasSwitch {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.christmasSwitchEmoji {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.christmasSwitch.is-compact {
+  display: inline-flex;
+  width: auto;
+  min-height: 32px;
+  padding: 2px var(--space-2);
+}
+
+@media (pointer: coarse) {
+  .christmasSwitch.is-compact {
+    min-height: 44px;
+  }
+}
+
+.christmasSwitchTrack {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  margin-left: auto;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+}
+
+.christmasSwitchTrack::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  transition: transform var(--motion-standard) var(--motion-ease);
+}
+
+.christmasSwitch[aria-checked='true'] {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+  font-weight: 600;
+}
+
+.christmasSwitch[aria-checked='true'] .christmasSwitchTrack {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.christmasSwitch[aria-checked='true'] .christmasSwitchTrack::after {
+  background: var(--on-accent);
+  transform: translateX(16px);
+}
+
+.themeControlOption:hover {
+  background: var(--bg-raised);
+}
+
+.themeControlOption[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+  font-weight: 600;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 32px clamp(24px, 3vw, 56px) 48px;
+  width: 100%;
+}
+
+.pageIntro {
+  margin-top: 6px;
+  max-width: 640px;
+}
+
+.topbar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    display: none;
+  }
+
+  .content {
+    padding: 0 16px calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 41;
+    margin: 0 -16px 20px;
+    padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+    /* Solid and unfiltered: iOS gives the status bar this colour instead of
+       blurring the top of the page. */
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar .wordmark {
+    padding: 0;
+  }
+}
+
+/* Mobile navigation stays anchored to the menu trigger. It overlays the page
+   rather than changing layout, and scrolls independently when a role has many
+   destinations. */
+.sheetBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  border: 0;
+  padding: 0;
+  background: color-mix(in srgb, var(--bg-page) 62%, transparent);
+  cursor: pointer;
+}
+
+.sheet {
+  position: fixed;
+  top: calc(68px + env(safe-area-inset-top));
+  right: 12px;
+  z-index: 60;
+  width: min(380px, calc(100vw - 24px));
+  max-height: calc(100dvh - 84px - env(safe-area-inset-top));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-popover);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-modal);
+  box-shadow: var(--shadow-popover);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sheetHeader {
+  display: grid;
+  gap: var(--space-2);
+  position: sticky;
+  top: calc(var(--space-3) * -1);
+  z-index: 1;
+  padding: var(--space-3) 0 var(--space-2);
+  background: var(--bg-popover);
+  border-bottom: 1px solid var(--border);
+}
+
+.sheetSearch,
+.sheetAccount {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-card);
+  color: var(--text-2);
+}
+
+.sheetSearch span,
+.sheetAccount .sheetAccountName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sheetAccount .memberAvatar {
+  flex-shrink: 0;
+}
+
+.sheetAccount.active {
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.sheetAccount > :last-child {
+  margin-left: auto;
+}
+
+.sheetSections {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.sheetSection {
+  min-width: 0;
+}
+
+.sheet .navSection {
+  padding: var(--space-2) var(--space-1) var(--space-1);
+}
+
+.sheetNavGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.sheetNavGrid .navItem {
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  border-left-width: 2px;
+}
+
+.sheetNavGrid .navItem span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sheetUtilities {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.mobileBottomNav {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .mobileBottomNav {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 42;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-height: calc(64px + env(safe-area-inset-bottom));
+    padding: 4px 8px env(safe-area-inset-bottom);
+    border-top: 1px solid var(--border-strong);
+    background: color-mix(in srgb, var(--bg-card) 96%, transparent);
+    box-shadow: var(--shadow-sticky);
+    backdrop-filter: blur(10px);
+  }
+
+  .mobileBottomNavCompact {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .mobileBottomItem {
+    min-width: 0;
+    min-height: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    font-size: var(--text-caption);
+    cursor: pointer;
+  }
+
+  .mobileBottomItem.active {
+    background: var(--accent-tint);
+    color: var(--on-accent-tint);
+  }
+
+  .mobileBottomItem span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Five tabs on the smallest phones: give the labels the side padding back so
+   "Calendar" is not cut to "Calen…". */
+@media (max-width: 360px) {
+  .mobileBottomNav {
+    padding-inline: 2px;
+  }
+
+  .mobileBottomItem {
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .content {
+    padding-inline: 12px;
+  }
+
+  .topbar {
+    margin-inline: -12px;
+    padding-inline: 12px;
+  }
+
+  .sheet {
+    top: calc(64px + env(safe-area-inset-top));
+    right: 8px;
+    width: calc(100vw - 16px);
+    max-height: calc(
+      100dvh - 76px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+    );
+  }
+}
+
+/* ── Profile ───────────────────────────────────────── */
+.profileGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.profileSummary {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.profileHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.profileIdentity {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.profileSignOut {
+  flex: 0 0 auto;
+}
+
+.profileIdentity > div {
+  min-width: 0;
+}
+
+.profileIdentity h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.profileVerified {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.profileAvatar,
+.memberAvatar {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+  font: 700 18px/1 var(--font-display);
+  overflow: hidden;
+}
+
+.memberAvatar-sm {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+  font-size: 14px;
+}
+
+.memberAvatar-lg {
+  width: 72px;
+  height: 72px;
+  flex-basis: 72px;
+  font-size: 24px;
+}
+
+.memberAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shell .profilePage > .pageHeader {
+  margin-bottom: 0;
+}
+.profilePage .pageHeaderRow,
+.profilePage .pageHeaderTools {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.shell .profilePage .pageTitle {
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+}
+.profilePage .memberProfileEditor form {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.profilePage .memberProfileEditorHeader {
+  align-items: center;
+  gap: var(--space-3);
+}
+.profilePage .memberProfileEditorHeader > .profileIdentity {
+  flex: 1 1 22rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.profilePage .memberProfileHeaderActions {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.profilePage .profilePhotoActions {
+  max-width: 100%;
+}
+.profilePage .profilePhotoActions small {
+  text-align: end;
+}
+.profilePage .profileIdentity .memberAvatar {
+  width: 52px;
+  height: 52px;
+  flex-basis: 52px;
+}
+.profilePage .memberProfileOverview {
+  padding-block: var(--space-3);
+  gap: var(--space-3);
+}
+.profilePage .profileDetails {
+  margin-top: 0;
+  gap: 0;
+}
+.profilePage .profileHelp {
+  margin-top: var(--space-1);
+}
+.profilePage .profileDetail {
+  padding-block: 2px;
+}
+.profilePage .profileDetail dt,
+.profilePage .profilePhotoActions small {
+  font-size: var(--text-sm);
+}
+@media (max-width: 680px) {
+  .profilePage .memberProfileEditorHeader > .profileIdentity {
+    flex-basis: auto;
+    min-width: 0;
+  }
+  .profilePage .memberProfileEditorHeader {
+    align-items: stretch;
+  }
+  .profilePage .profilePhotoActions small {
+    text-align: start;
+  }
+  .profilePage .pageHeaderTools {
+    max-width: 100%;
+  }
+}
+.memberProfileEditor {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.memberProfileEditor form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.memberProfileEditorHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.memberProfileEditorHeader > div:first-child {
+  flex: 1 1 auto;
+  min-width: min(100%, 300px);
+  max-width: 66ch;
+}
+
+.memberProfileHeaderActions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  flex: 0 0 auto;
+}
+
+.profilePhotoActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  max-width: 380px;
+}
+
+.profilePhotoActions small {
+  width: 100%;
+  color: var(--text-3);
+  text-align: left;
+}
+
+.memberProfileOverview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 0.9fr);
+  gap: var(--space-5);
+  align-items: start;
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--border);
+}
+
+.memberProfileOverview h3 {
+  margin-bottom: var(--space-2);
+}
+
+.memberProfileOverview .profileMembershipBlock {
+  padding: 0 0 0 var(--space-4);
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.memberProfileOverview .profileHelp {
+  margin-top: var(--space-3);
+}
+
+.memberProfileFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.memberProfileWide {
+  grid-column: 1 / -1;
+}
+
+.profileVisibility {
+  /* Block layout, not grid/flex: WebKit (iPhone Safari) keeps a <legend> on
+     the fieldset border when the fieldset is a grid or flex container, even
+     with float: left. The inner .profileVisibilityBody carries the grid. */
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+}
+
+.profileVisibility legend {
+  float: left;
+  width: 100%;
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-title-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  color: var(--text-1);
+  font-weight: 650;
+}
+
+.profileVisibilityBody {
+  clear: both;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-width: 0;
+}
+
+.profileVisibility > .field,
+.profileVisibility select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.profileVisibilityChecks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--space-3);
+  align-content: start;
+}
+
+@container (max-width: 20rem) {
+  .profileVisibility {
+    padding: var(--space-2);
+  }
+
+  .profileVisibility select {
+    padding-inline: var(--space-2);
+  }
+}
+
+@container (min-width: 32rem) {
+  .profileVisibilityChecks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 52rem) {
+  .profileVisibilityBody {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.profileVisibilityChecks .authCheck {
+  margin: 0;
+  min-height: 44px;
+  align-items: center;
+  min-width: 0;
+}
+
+.profileVisibilityChecks .authCheck input {
+  margin-top: 0;
+}
+
+.profilePhotoStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.profilePhotoStatus.tone-ok {
+  color: var(--accent);
+}
+
+.profilePhotoStatus.tone-error {
+  color: var(--danger);
+}
+
+/* A static marker: the design system keeps continuous animation off, and
+   the status text already says what is happening. */
+.profilePhotoSpinner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.memberProfileEditorFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.memberProfileEditorFooter p {
+  max-width: 68ch;
+}
+
+.memberProfileEditorFooterCopy {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.profileSaveMessage {
+  margin: 0;
+  color: var(--success);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.profileEmail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.profileEmail:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.profileStatus {
+  margin-top: 12px;
+}
+
+.profileDetails {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+}
+
+.profileMembershipBlock {
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+}
+
+.profileDetail {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.7fr) minmax(0, 1.3fr);
+  gap: 12px;
+  padding: var(--space-1) 0;
+}
+
+.profileDetail dt {
+  color: var(--text-3);
+  font-size: var(--text-caption);
+}
+
+.profileDetail dd {
+  margin: 0;
+  color: var(--text-1);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.profileHelp {
+  min-width: 0;
+}
+
+.profileSummaryFooter {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+@media (max-width: 560px) {
+  .profileHeader {
+    align-items: flex-start;
+  }
+
+  .profileSignOut {
+    padding-inline: var(--space-2);
+  }
+
+  .profileSummaryFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.organisationCard {
+  min-width: 0;
+}
+
+.organisationTitleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.organisationTitleRow .pageEyebrow {
+  margin-bottom: var(--space-1);
+}
+
+.organisationBody {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.organisationSeat + .organisationSeat {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.organisationEmpty {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.organisationRequest {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.profileList {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.profileInterestCard {
+  grid-column: 1 / -1;
+}
+
+.profileInterestGroups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-3);
+}
+
+.profileInterestGroup h4 {
+  margin: 0 0 var(--space-2);
+  color: var(--text-3);
+  font-size: var(--text-caption);
+  font-weight: 600;
+}
+
+.profileInterestGroup ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profileLinks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+a.profileLink {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.profileLink > svg {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.profileLink > span {
+  display: grid;
+  gap: 3px;
+}
+
+.profileLink strong {
+  font-size: 14px;
+}
+
+.profileLink small {
+  color: var(--text-2);
+  font-size: var(--text-caption);
+  line-height: 1.4;
+}
+
+@media (max-width: 680px) {
+  .profileGrid,
+  .profileLinks {
+    grid-template-columns: 1fr;
+  }
+
+  .profileInterestGroups {
+    grid-template-columns: 1fr;
+  }
+
+  .memberProfileEditorHeader,
+  .memberProfileEditorFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .memberProfileHeaderActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .profilePhotoActions small {
+    text-align: left;
+  }
+
+  .memberProfileFields,
+  .memberProfileOverview {
+    grid-template-columns: 1fr;
+  }
+
+  .memberProfileOverview .profileMembershipBlock {
+    padding: var(--space-4) 0 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+
+  .memberProfileWide {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .memberProfileHeaderActions {
+    align-items: flex-start;
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  .profilePhotoActions {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* ── Directory contact structure ───────────────────── */
+.contactsPage,
+.membersPage {
+  container-type: inline-size;
+}
+.directoryTools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--bg-raised);
+  margin-bottom: var(--space-3);
+}
+.directoryTools .searchInputWrap {
+  width: 100%;
+  min-width: 0;
+}
+.directoryTools .directoryKinds,
+.directoryTools .peopleDirectoryTools {
+  margin: 0;
+}
+.directoryTools .agendaFilter {
+  min-height: 44px;
+  font-size: var(--text-sm);
+  white-space: normal;
+  justify-content: center;
+}
+.directoryTools .peopleGroupFilter {
+  min-width: 0;
+}
+.directoryTools .peopleGroupFilter select {
+  width: 100%;
+  min-width: 0;
+}
+.directoryBar,
+.contactEmail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.directoryCount {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+.contactSections {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+.contactSection h2 {
+  font-size: var(--text-title-sm);
+  margin-bottom: var(--space-2);
+}
+.directoryContacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+.contactSection-base .directoryContacts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+}
+.directoryContacts > .card {
+  align-self: stretch;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: var(--space-3);
+}
+.directoryContacts .contactRole,
+.directoryContacts .workingGroupContactCopy h3 {
+  font-size: var(--text-body);
+}
+.directoryContacts .contactDetails {
+  font-size: var(--text-sm);
+  padding-top: var(--space-2);
+}
+.contactEmail {
+  width: 100%;
+  font-size: var(--text-sm);
+  min-width: 0;
+}
+.contactEmail .contactChannel {
+  flex: 1 1 9rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  min-height: 44px;
+}
+.contactEmail .btn {
+  min-height: 44px;
+  padding-inline: var(--space-3);
+}
+.directoryGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.directoryGroup .workingGroupContactCard {
+  width: 100%;
+  margin-bottom: auto;
+}
+.directoryGroup .workingGroupContactAction {
+  top: 4px;
+  right: 0;
+}
+.directoryGroup .groupContactLink {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-sm);
+}
+:is(.membersPage, .groupMain) .peopleGrid .memberAvatar {
+  width: 48px;
+  height: 48px;
+  flex-basis: 48px;
+  font-size: var(--text-title-sm);
+}
+:is(.membersPage, .groupMain) .peopleGrid .personCardHeader {
+  align-items: center;
+}
+:is(.membersPage, .groupMain) .peopleGrid .personCard {
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+:is(.membersPage, .groupMain) .personExpertiseTags {
+  margin-top: auto;
+}
+:is(.membersPage, .groupMain) .personHeadline,
+:is(.membersPage, .groupMain) .personRoles {
+  font-size: var(--text-sm);
+}
+#directory-visibility {
+  scroll-margin-top: var(--space-4);
+}
+@container (max-width:55rem) {
+  .contactSection-base .directoryContacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width:40rem) {
+  .membersPage .peopleGrid {
+    grid-auto-rows: auto;
+  }
+  .contactSection .directoryContacts {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+  .directoryTools .directoryKinds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1);
+    width: 100%;
+  }
+  .directoryTools .directoryKinds .agendaFilter {
+    padding: 6px 8px;
+  }
+  .membersPage .directoryTools .directoryKinds {
+    grid-template-columns: auto auto auto;
+  }
+  .directoryTools .peopleDirectoryTools .peopleGroupFilter {
+    flex: 1 1 9rem;
+  }
+  .directoryTools .peopleDirectoryTools .searchInputWrap {
+    flex-basis: 100%;
+  }
+  .membersPage .directoryBar > button {
+    width: 100%;
+  }
+  .directoryTools {
+    padding: var(--space-2);
+  }
+}
+@container (max-width:21rem) {
+  .membersPage .directoryTools .directoryKinds {
+    display: flex;
+  }
+  .membersPage .directoryTools .agendaFilter {
+    flex: 1 1 auto;
+  }
+}
+
+/* Member directory */
+.peopleDirectoryTools {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.peopleDirectoryTools .searchInputWrap {
+  flex: 1 1 280px;
+}
+
+.peopleGroupFilter {
+  flex: 0 1 260px;
+}
+
+.peopleGrid {
+  display: grid;
+  grid-template-columns: repeat(
+    var(--catalog-columns),
+    minmax(0, var(--catalog-card-max))
+  );
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  justify-content: start;
+  gap: var(--space-3);
+}
+
+.peopleGrid > .card {
+  height: 100%;
+  align-self: stretch;
+}
+
+.personCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--space-3);
+}
+
+.personCardHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.personCardHeader > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.personCardHeader h3 {
+  margin: 3px 0 0;
+}
+
+.personHeadline {
+  margin: 0;
+  color: var(--text-1);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.personBio {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.personConnections {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.personConnections a {
+  overflow-wrap: anywhere;
+}
+
+.directoryKinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+/* Organisations read differently from people at a glance: square avatar,
+   a small "Organisation" label, and who represents them. */
+.orgCard .memberAvatar.orgAvatar {
+  border-radius: var(--radius-control);
+}
+
+.orgKind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: 0 0 2px;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.orgKind .chip {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.orgMission {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.orgReps {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.orgRepsLabel {
+  margin: 0;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.orgReps ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.orgReps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-1);
+}
+
+.personRoles {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.personRoles svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--text-3);
+}
+
+.personLinkChip {
+  position: relative;
+  z-index: 1;
+}
+
+.personTagButton {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.personTagButton:hover {
+  filter: brightness(0.97);
+}
+
+.membershipQueueIdentity {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.membershipQueueIdentity > div {
+  min-width: 0;
+}
+
+.membershipQueueCard {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.membershipQueueActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.membershipSocialLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.membershipSocialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 8px;
+  border-radius: var(--radius-chip);
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.membershipSocialLink:hover {
+  filter: brightness(0.97);
+}
+
+.membershipResponses {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+  padding: 0;
+}
+
+.membershipResponses summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 10px 12px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.membershipResponses summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The native marker is hidden above, so draw the open/closed cue ourselves. */
+.membershipResponses summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.membershipResponses summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-right: 2px solid var(--text-3);
+  border-bottom: 2px solid var(--text-3);
+  transform: rotate(45deg);
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.membershipResponses[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.membershipResponseFields {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .membershipResponses summary::after {
+    transition: none;
+  }
+}
+
+.membershipResponseList {
+  display: grid;
+  gap: var(--space-4);
+  padding: 0 12px 12px;
+  margin: 0;
+}
+
+.membershipResponseGroup {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.membershipResponseGroupTitle {
+  margin: 0;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.membershipResponse dt {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.membershipResponse dd {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  max-width: var(--text-measure);
+}
+
+.membershipAppealPanel {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-card);
+}
+
+.membershipProofImage {
+  max-width: min(100%, 360px);
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--bg-raised);
+}
+
+.membershipAppealGate .lede {
+  max-width: 58ch;
+}
+
+.membershipAppealReason {
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--warn-tint);
+  color: var(--warn);
+}
+
+.groupPeopleNote {
+  max-width: 70ch;
+  margin-bottom: var(--space-3);
+}
+
+@media (max-width: 620px) {
+  .peopleDirectoryTools {
+    align-items: stretch;
+  }
+
+  .peopleDirectoryTools .searchInputWrap,
+  .peopleGroupFilter {
+    flex-basis: 100%;
+  }
+
+  .peopleGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.navGroup + .navGroup {
+  margin-top: var(--space-2);
+}
+
+.personNameButton {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.personNameButton:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.personDetail .personBio {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+/* Notifications: bell, badge, and the shared inbox list. */
+.notifBellNav,
+.notifBellIcon {
+  position: relative;
+}
+
+.notifBellNav {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notifBadge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  margin-left: auto;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.notifBadge.is-urgent {
+  background: var(--danger);
+  color: var(--bg-card);
+}
+
+.notifBellIcon .notifBadge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0 4px;
+  font-size: 12px;
+}
+
+.notifCompose {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 40rem;
+}
+
+.notifCompose h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* ── Hybrid notifications: anchored popover + Master-Detail inbox ── */
+.notifBellNav.is-open {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+}
+
+.notifBellNav.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.notifBellNav.active .notifBadge {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+
+.notifPopoverBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 94;
+  border: 0;
+  padding: 0;
+  background: var(--overlay);
+  cursor: pointer;
+}
+
+.notifPopover {
+  position: fixed;
+  z-index: 95;
+  width: min(400px, calc(100vw - 24px));
+  max-height: min(540px, calc(100dvh - 28px));
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-popover);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-modal);
+  box-shadow: var(--shadow-popover);
+  overflow: hidden;
+}
+
+.notifPopover.is-topbar {
+  max-height: calc(
+    100dvh - 156px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+  );
+}
+
+.notifPopover.is-sheet {
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: min(82dvh, calc(100dvh - 56px - env(safe-area-inset-top)));
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: var(--radius-modal) var(--radius-modal) 0 0;
+}
+
+.notifSheetHandle {
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 8px auto 0;
+  border-radius: 999px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.notifPopoverClose {
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.notifPopover.is-sheet .notifPopoverFooter {
+  padding: var(--space-2) var(--space-4)
+    max(var(--space-3), env(safe-area-inset-bottom));
+}
+
+.notifPopover.is-sheet .notifPopoverInboxLink {
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+}
+
+.notifPopover .notifToolbar {
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+}
+
+.notifPopover .notifToolbar .agendaFilters {
+  flex: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.notifPopover .notifToolbar .agendaFilters::-webkit-scrollbar {
+  display: none;
+}
+
+.notifPopover .notifToolbar .agendaFilter {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.notifPopover .notifToolbar > .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.notifPopoverHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card);
+  flex-shrink: 0;
+}
+
+.notifPopoverHeading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.notifPopoverHeading h2 {
+  font-size: 16px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.notifPopoverBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-3);
+}
+
+.notifPopoverFooter {
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+  padding: var(--space-2) var(--space-3);
+  flex-shrink: 0;
+}
+
+.notifPopoverInboxLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.notifPopoverInboxLink:hover,
+.notifPopoverInboxLink:focus-visible {
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+}
+
+.notifCompose textarea.input {
+  resize: vertical;
+  min-height: 4.5rem;
+}
+
+.notifPage .pageHeaderControls {
+  display: flex;
+  gap: var(--space-2) var(--space-4);
+}
+
+.notifList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.notifToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.notifFeedGroups {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.notifGroup {
+  display: grid;
+  gap: 6px;
+}
+
+.notifGroupLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--text-3);
+  padding: 2px 4px 0;
+}
+
+.notifInboxSplit {
+  display: grid;
+  grid-template-columns: minmax(310px, 410px) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.notifInboxFeed {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.notifItems {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.notifItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.notifItem:first-child {
+  border-top: 0;
+}
+
+.notifItem:hover {
+  background: var(--bg-raised);
+}
+
+/* Crisp 3px left accent bar for unread instead of tinting the whole row. */
+.notifItem.is-unread {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.notifItem.is-unread.is-urgent {
+  box-shadow: inset 3px 0 0 var(--danger);
+}
+
+.notifItem.is-selected {
+  background: color-mix(in srgb, var(--accent-tint) 55%, var(--bg-card));
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.notifIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-raised);
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.notifItem.is-unread .notifIcon {
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+}
+
+.notifItem.is-urgent .notifIcon {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.notifBody {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notifBody:focus-visible,
+.notifBellNav:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.notifMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-3);
+  font-size: var(--text-caption);
+}
+
+.notifDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.notifItem.is-urgent .notifDot {
+  background: var(--danger);
+}
+
+.notifTitle {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--text-1);
+  text-wrap: balance;
+}
+
+.notifItem:not(.is-unread) .notifTitle {
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.notifText {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.notifAction {
+  margin-top: 2px;
+  color: var(--accent);
+  font-size: var(--text-caption);
+  font-weight: 600;
+}
+
+.notifTools {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  opacity: 0;
+  transition: opacity var(--motion-fast) var(--motion-ease);
+}
+
+.notifItem:hover .notifTools,
+.notifItem:focus-within .notifTools,
+.notifItem.is-selected .notifTools {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .notifTools {
+    opacity: 1;
+  }
+}
+
+.notifToolBtn {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+.notifToolBtn:hover,
+.notifToolBtn:focus-visible {
+  border-color: var(--border-strong);
+  background: var(--bg-card);
+}
+
+.notifList.is-compact .notifToolbar {
+  gap: var(--space-1);
+}
+
+.notifList.is-compact .notifItems {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.notifList.is-compact .notifItem {
+  padding: 10px 12px;
+}
+
+/* ── Master-Detail Reading & Action Pane ─────────── */
+.notifReader {
+  position: sticky;
+  top: var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  align-content: start;
+  min-width: 0;
+}
+
+.notifReaderMobileBar {
+  display: none;
+}
+
+.notifReaderHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.notifReaderBadges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.notifReaderHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.notifReaderTitle {
+  font-size: 21px;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--text-1);
+  text-wrap: balance;
+}
+
+.notifReaderBody {
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre-line;
+  max-width: var(--text-measure);
+}
+
+.notifInlineLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.notifInlineLink:hover {
+  color: var(--accent-hover);
+}
+
+.notifLinkChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.notifLinkChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-raised);
+  color: var(--text-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.notifLinkChip:hover,
+.notifLinkChip:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+}
+
+.notifReaderFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.notifShortcutsHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-caption);
+  color: var(--text-3);
+}
+
+.notifMobileBackBtn {
+  min-height: 40px;
+  padding-inline: 10px;
+}
+
+.notifMobileStepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.notifStepperBtn {
+  min-width: 38px;
+  min-height: 38px;
+}
+
+.notifStepperCount {
+  font-size: var(--text-caption);
+  color: var(--text-3);
+  padding: 0 4px;
+}
+
+@media (max-width: 960px) {
+  .notifInboxSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notifList.is-inbox:not(.is-reading) .notifReader {
+    display: none;
+  }
+
+  .notifList.is-inbox.is-reading .notifInboxFeed,
+  .notifList.is-inbox.is-reading .notifToolbar {
+    display: none;
+  }
+
+  .notifReader {
+    position: static;
+    padding: var(--space-4);
+  }
+
+  .notifReaderMobileBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin: -4px 0 0;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .notifShortcutsHint {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .notifToolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  .notifList.is-inbox .agendaFilters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .notifList.is-inbox .agendaFilter {
+    white-space: normal;
+    justify-content: center;
+    padding-inline: var(--space-2);
+    min-height: 44px;
+  }
+
+  .notifToolbar .agendaFilters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .notifToolbar .agendaFilters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .notifToolbar .agendaFilter {
+    flex-shrink: 0;
+    min-height: 38px;
+    white-space: nowrap;
+  }
+
+  .notifToolbar > .btn {
+    align-self: flex-end;
+    min-height: 38px;
+  }
+
+  .notifPopover .notifToolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .notifPopover .notifToolbar > .btn {
+    align-self: center;
+  }
+
+  .notifItem {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .notifTools {
+    opacity: 1;
+    gap: 4px;
+  }
+
+  .notifToolBtn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .notifReaderTitle {
+    font-size: 19px;
+  }
+
+  .notifLinkChip {
+    min-height: 40px;
+    padding: 8px 12px;
+  }
+
+  .notifReaderFooter .btn-primary {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .notifItem {
+    transition: background-color 150ms ease-out;
+  }
+}
+
+/* ── Mobile notification swipes, sheet drag and undo (feat/mobile-notifications-panel) ── */
+.notifSwipe {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.notifSwipe:first-child {
+  border-top: 0;
+}
+
+.notifSwipe > .notifSwipeFront > .notifItem {
+  border-top: 0;
+}
+
+.notifSwipeFront {
+  position: relative;
+  z-index: 1;
+  background: var(--bg-card);
+  transition: transform 320ms cubic-bezier(0.22, 1.2, 0.36, 1);
+  will-change: transform;
+}
+
+.notifSwipe.is-dragging .notifSwipeFront {
+  transition: none;
+}
+
+.notifSwipeActions {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  z-index: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.notifSwipeActions--read {
+  justify-content: flex-start;
+  background: var(--accent);
+}
+
+.notifSwipeActions--dismiss {
+  justify-content: flex-end;
+  background: var(--danger);
+}
+
+.notifSwipeAction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 88px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notifSwipeAction:focus-visible {
+  outline: 2px solid var(--on-accent);
+  outline-offset: -4px;
+}
+
+.notifToolbarSticky {
+  position: sticky;
+  top: calc(-1 * var(--space-3));
+  z-index: 3;
+  background: var(--bg-popover);
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+.notifList.is-inbox .notifToolbarSticky {
+  top: 0;
+  background: var(--bg);
+}
+
+.notifToolBtn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.notifPopoverClose {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.notifPopover .agendaFilter,
+.notifList .agendaFilter {
+  min-height: 44px;
+}
+
+.notifMeta,
+.notifText,
+.notifGroupLabel {
+  font-size: max(13px, 0.8125rem);
+}
+
+.notifSheetGrab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  touch-action: none;
+  cursor: grab;
+  flex-shrink: 0;
+}
+
+.notifSheetGrab .notifSheetHandle {
+  margin: 0;
+  width: 44px;
+  height: 5px;
+}
+
+.notifPopover.is-sheet .notifPopoverHeader {
+  touch-action: none;
+}
+
+.notifPopover.is-sheet {
+  height: min(92dvh, calc(100dvh - 24px - env(safe-area-inset-top)));
+  max-height: min(92dvh, calc(100dvh - 24px - env(safe-area-inset-top)));
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.notifPopover.is-sheet[data-dragging='true'] {
+  transition: none;
+  animation: none;
+}
+
+.notifUndoToast {
+  position: fixed;
+  z-index: 120;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translate3d(-50%, 0, 0);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 8px 6px 16px;
+  border-radius: 14px;
+  background: var(--text-1);
+  color: var(--bg-card);
+  box-shadow: var(--shadow-popover);
+  font-size: 15px;
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  animation: hubFadeIn 160ms ease-out both;
+}
+
+.notifUndoToast.is-compact {
+  bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+.notifUndoBtn {
+  min-height: 44px;
+  min-width: 64px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.notifUndoBtn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notifSwipeFront,
+  .notifSwipeActions,
+  .notifPopover.is-sheet,
+  .notifUndoToast {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Desktop and tablet dropdown: let the filter chips wrap so "News & deadlines"
+   is fully visible instead of being cut off. Phones (<= 640px) keep the
+   single scrolling row. */
+@media (min-width: 641px) {
+  .notifPopover .notifToolbar .agendaFilters {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: 6px;
+  }
+
+  .notifPopover .notifToolbar {
+    align-items: flex-start;
+  }
+}
+
+/* Shown when a signed-in member opens the Hub without a connection. */
+.offlineNote {
+  margin: 12px 16px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: 12px;
+  background: var(--bg-raised);
+  color: var(--text-1);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.profilePhotoStatus .photoUndo {
+  margin-inline-start: 12px;
+  font-weight: 600;
+}
+
+.adminJumpLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adminAuditAnchor {
+  scroll-margin-top: 96px;
+}

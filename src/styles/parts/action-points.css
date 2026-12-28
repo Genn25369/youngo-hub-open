@@ -1,0 +1,766 @@
+/* Action points: personal list for signed-in members. */
+.actionPointsPage {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.actionList,
+.setupList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.actionRow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card, 16px);
+  background: var(--bg-card);
+}
+
+.actionRowMain {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.actionRowIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+}
+
+.actionRowCopy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.actionRowTitle {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--text-1);
+  overflow-wrap: anywhere;
+}
+
+.actionRowDetail,
+.actionRowDate {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.actionRowDate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.actionRowSide {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: 2px;
+}
+
+.actionRowChevron {
+  color: var(--text-2);
+}
+
+.actionChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 4px 9px;
+}
+
+.actionApply {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 16px;
+  margin-left: 52px;
+}
+
+.setupCard {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card, 16px);
+  background: var(--bg-card);
+}
+
+.setupProgress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  overflow: hidden;
+}
+
+.setupProgress span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.setupCount {
+  margin: 10px 0 12px;
+  font-size: 16px;
+  color: var(--text-2);
+}
+
+.setupCount strong {
+  color: var(--text-1);
+}
+
+.setupItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 4px;
+  border-top: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+
+.setupBox {
+  flex: none;
+  color: var(--accent);
+}
+
+.setupCopy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.setupTitle {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-1);
+}
+
+.setupDetail {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.actionFoot {
+  margin: 20px 0 8px;
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+@media (max-width: 560px) {
+  .actionRowMain {
+    flex-wrap: wrap;
+  }
+
+  .actionRowSide {
+    width: 100%;
+    padding-left: 52px;
+    justify-content: space-between;
+  }
+
+  .actionApply {
+    margin-left: 52px;
+  }
+}
+
+@media (min-width: 901px) {
+  .actionList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Bottom bar: let the longer "Action points" label wrap onto two lines
+   instead of being cut to "Action ...". */
+@media (max-width: 900px) {
+  .mobileBottomItem[href='/action-points'] span {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    text-align: center;
+    line-height: 1.15;
+  }
+}
+
+/* Phase 1: time groups, compact rows, chips, search, bottom sheet. */
+.apControls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+
+.apSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 6px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--text-2);
+}
+
+.apSearch input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.apSearch input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.apSearch:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.apSearchClear {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.apChips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.apChips::-webkit-scrollbar {
+  display: none;
+}
+
+.apChip {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text-1);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.apChip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.apList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card, 16px);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.apRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 64px;
+  padding: 4px 10px 4px 2px;
+  border-top: 1px solid var(--border);
+}
+
+.apRow:first-child {
+  border-top: 0;
+}
+
+.apCheck {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.apRow.is-done .apCheck {
+  color: var(--accent);
+}
+
+.apRowMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 56px;
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.apRowTitle {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--text-1);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.apRow.is-done .apRowTitle {
+  text-decoration: line-through;
+  color: var(--text-2);
+}
+
+.apRowMeta {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.apType {
+  font-weight: 700;
+  color: var(--on-accent-tint);
+}
+
+.apWhen.is-overdue,
+.apList.is-overdue .apWhen {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.apChevron {
+  flex: none;
+  color: var(--text-2);
+}
+
+.apFilterEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card, 16px);
+  background: var(--bg-card);
+}
+
+.apFilterEmpty p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-1);
+}
+
+.apFilterEmpty .btn {
+  min-height: 44px;
+}
+
+.apDone {
+  margin-top: 16px;
+}
+
+.apDone summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--text-1);
+  cursor: pointer;
+}
+
+.apDone .apList {
+  margin-top: 8px;
+}
+
+.apSheetBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: color-mix(in srgb, var(--text-1) 45%, transparent);
+}
+
+.apSheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 8px 20px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 20px 20px 0 0;
+  background: var(--bg-card);
+  color: var(--text-1);
+  box-shadow: var(--shadow-popover);
+}
+
+.apSheetHandle {
+  width: 40px;
+  height: 5px;
+  margin: 4px auto 8px;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.apSheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.apTypeBig {
+  font-size: 15px;
+}
+
+.apSheetClose {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-1);
+  cursor: pointer;
+}
+
+.apSheetTitle {
+  margin: 4px 0 12px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.apSheetFacts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.apSheetFacts dt {
+  color: var(--text-2);
+}
+
+.apSheetFacts dd {
+  margin: 0;
+}
+
+.apBonn {
+  color: var(--text-2);
+}
+
+.apPlain {
+  display: block;
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.apSheetActions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.apSheetBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.setupBoxDone {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  font-weight: 700;
+}
+
+@media (min-width: 641px) {
+  .apSheetBackdrop {
+    align-items: center;
+  }
+
+  .apSheet {
+    border-radius: 20px;
+  }
+}
+
+.actionFoot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Swipe to complete or archive. */
+.apSwipe {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  transition:
+    height 200ms ease,
+    opacity 200ms ease;
+}
+
+.apList > .apSwipe:first-child {
+  border-top: 0;
+}
+
+.apSwipeBack {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.apSwipeAction {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px;
+  font-size: 16px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 120ms ease;
+  flex: 1;
+}
+
+.apSwipeAction.is-visible {
+  opacity: 1;
+}
+
+.apSwipeAction svg {
+  transition: transform 160ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.apSwipeAction.is-armed svg {
+  transform: scale(1.3);
+}
+
+.apSwipeDone {
+  justify-content: flex-start;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.apSwipeArchive {
+  justify-content: flex-end;
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+}
+
+.apSwipeRestore {
+  justify-content: flex-end;
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+}
+
+.apSwipeFront {
+  position: relative;
+  background: var(--bg-card);
+  touch-action: pan-y;
+  will-change: transform;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.apSwipeFront.is-settling {
+  transition: transform 240ms cubic-bezier(0.2, 0.9, 0.25, 1.1);
+}
+
+.apSwipeFront.is-dragging {
+  transition: none;
+}
+
+.apSwipe.is-entering {
+  animation: apRowIn 260ms ease-out both;
+}
+
+@keyframes apRowIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.apRow {
+  transition:
+    background-color 120ms ease,
+    transform 120ms ease;
+}
+
+.apRow:active {
+  background: var(--accent-tint);
+}
+
+.apRowMain:active .apRowTitle {
+  opacity: 0.75;
+}
+
+.apCheck svg {
+  transition: transform 180ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.apCheck:active svg {
+  transform: scale(0.86);
+}
+
+.apRow.is-done .apCheck svg {
+  animation: apTick 220ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes apTick {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.apChip {
+  transition:
+    background-color 120ms ease,
+    transform 100ms ease;
+}
+
+.apChip:active {
+  transform: scale(0.96);
+}
+
+.apSheetBackdrop {
+  animation: apFade 160ms ease-out both;
+}
+
+@keyframes apFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.apSheet {
+  animation: apSheetUp 220ms cubic-bezier(0.2, 0.9, 0.25, 1.08) both;
+  transition: transform 200ms ease;
+}
+
+.apSheet[data-dragging='true'] {
+  transition: none;
+  animation: none;
+}
+
+@keyframes apSheetUp {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.apSheetGrab {
+  padding: 6px 0 4px;
+  touch-action: none;
+  cursor: grab;
+}
+
+.apSheetGrab .apSheetHandle {
+  margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apSwipe,
+  .apSwipeAction,
+  .apSwipeAction svg,
+  .apSwipeFront.is-settling,
+  .apRow,
+  .apCheck svg,
+  .apChip,
+  .apSheet {
+    transition: none;
+    animation: none;
+  }
+
+  .apSwipe.is-entering,
+  .apSheetBackdrop {
+    animation: apFade 120ms ease-out both;
+  }
+}

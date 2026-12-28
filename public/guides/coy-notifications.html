@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Turn on COY notifications — YOUNGO Hub</title>
+    <meta
+      name="description"
+      content="Animated how-to: install YOUNGO Hub and turn on device alerts for COY21 session updates."
+    />
+    <link rel="icon" href="/icons/icon-192.png" />
+    <style>
+      :root {
+        --ink: #14201a;
+        --muted: #4a5c52;
+        --paper: #f3f6f2;
+        --leaf: #1f6b4a;
+        --leaf-deep: #0f3d2c;
+        --sun: #e8c56a;
+        --frame: #d7e0d8;
+        --phone: #0b1210;
+        --screen: #f7faf6;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+          serif;
+        color: var(--ink);
+        background:
+          radial-gradient(1200px 600px at 10% -10%, #d9eadf 0%, transparent 55%),
+          radial-gradient(900px 500px at 100% 0%, #efe4c4 0%, transparent 50%),
+          linear-gradient(165deg, #eef3ec, #f7f4ec 45%, #e8efe9);
+      }
+
+      .shell {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 3.5rem;
+      }
+
+      .brand {
+        font-size: clamp(2rem, 5vw, 3.1rem);
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        margin: 0 0 0.35rem;
+      }
+
+      .lede {
+        margin: 0 0 1.5rem;
+        max-width: 38rem;
+        font-size: 1.05rem;
+        color: var(--muted);
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+      }
+
+      .stage {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        align-items: center;
+      }
+
+      @media (max-width: 760px) {
+        .stage {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .phone {
+        position: relative;
+        width: min(100%, 280px);
+        margin: 0 auto;
+        aspect-ratio: 9 / 19;
+        border-radius: 2rem;
+        padding: 0.7rem;
+        background: linear-gradient(160deg, #1a2420, #0a0f0d);
+        box-shadow:
+          0 30px 60px rgba(15, 40, 28, 0.28),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+
+      .phone::before {
+        content: "";
+        position: absolute;
+        top: 0.85rem;
+        left: 50%;
+        width: 4.5rem;
+        height: 0.45rem;
+        transform: translateX(-50%);
+        border-radius: 999px;
+        background: #050807;
+        z-index: 2;
+      }
+
+      .screen {
+        position: relative;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 1.45rem;
+        background:
+          linear-gradient(180deg, rgba(31, 107, 74, 0.16), transparent 35%),
+          var(--screen);
+      }
+
+      .hub-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.4rem 0.9rem 0.7rem;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .hub-card {
+        margin: 0.5rem 0.75rem;
+        padding: 0.85rem;
+        border-radius: 0.9rem;
+        background: white;
+        border: 1px solid var(--frame);
+        box-shadow: 0 10px 24px rgba(20, 40, 30, 0.08);
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+      }
+
+      .hub-card h2 {
+        margin: 0 0 0.35rem;
+        font-size: 0.95rem;
+        font-family: Georgia, serif;
+      }
+
+      .hub-card p {
+        margin: 0;
+        font-size: 0.72rem;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+
+      .banner {
+        position: absolute;
+        left: 0.55rem;
+        right: 0.55rem;
+        top: 1.1rem;
+        padding: 0.65rem 0.75rem;
+        border-radius: 0.85rem;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid var(--frame);
+        box-shadow: 0 14px 30px rgba(10, 30, 20, 0.22);
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        transform: translateY(-140%);
+        opacity: 0;
+        z-index: 3;
+      }
+
+      .banner strong {
+        display: block;
+        font-size: 0.72rem;
+        margin-bottom: 0.15rem;
+      }
+
+      .banner span {
+        font-size: 0.68rem;
+        color: var(--muted);
+      }
+
+      .hand {
+        position: absolute;
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: 50%;
+        border: 2px solid rgba(31, 107, 74, 0.55);
+        background: rgba(232, 197, 106, 0.35);
+        pointer-events: none;
+        opacity: 0;
+        z-index: 4;
+      }
+
+      .sheet {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 0.85rem 0.9rem 1.1rem;
+        border-radius: 1rem 1rem 0 0;
+        background: #fff;
+        border-top: 1px solid var(--frame);
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        transform: translateY(110%);
+        z-index: 3;
+      }
+
+      .sheet .row {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.45rem 0;
+        font-size: 0.78rem;
+      }
+
+      .sheet .row.accent {
+        color: var(--leaf);
+        font-weight: 700;
+      }
+
+      .dot {
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        background: var(--leaf);
+      }
+
+      .controls {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.55rem;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+      }
+
+      .steps li {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.7rem;
+        align-items: start;
+        padding: 0.75rem 0.85rem;
+        border-radius: 0.9rem;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid transparent;
+        transition:
+          border-color 0.35s var(--ease),
+          background 0.35s var(--ease),
+          transform 0.35s var(--ease);
+      }
+
+      .steps li.active {
+        border-color: rgba(31, 107, 74, 0.35);
+        background: #fff;
+        transform: translateX(4px);
+      }
+
+      .steps .n {
+        width: 1.55rem;
+        height: 1.55rem;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        background: var(--leaf-deep);
+        color: #f5faf6;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+
+      .steps strong {
+        display: block;
+        font-size: 0.92rem;
+        margin-bottom: 0.15rem;
+      }
+
+      .steps span {
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.35;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 0.4rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        min-height: 2.5rem;
+        padding: 0.55rem 0.95rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        text-decoration: none;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 650;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: var(--leaf-deep);
+        color: #f4faf6;
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.8);
+        color: var(--ink);
+        border-color: var(--frame);
+      }
+
+      .meta {
+        margin: 0.35rem 0 0;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .replay {
+        background: transparent;
+        border: 0;
+        color: var(--leaf);
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+        padding: 0;
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+
+      /* Animation timeline — loops as an HTML “video” */
+      @keyframes hand-share {
+        0%,
+        8% {
+          opacity: 0;
+          transform: translate(9.5rem, 16rem) scale(0.7);
+        }
+        14%,
+        22% {
+          opacity: 1;
+          transform: translate(9.5rem, 15.2rem) scale(1);
+        }
+        28% {
+          opacity: 0;
+          transform: translate(9.5rem, 14.5rem) scale(0.85);
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes sheet-in {
+        0%,
+        16% {
+          transform: translateY(110%);
+        }
+        22%,
+        38% {
+          transform: translateY(0);
+        }
+        46%,
+        100% {
+          transform: translateY(110%);
+        }
+      }
+
+      @keyframes hand-home {
+        0%,
+        24% {
+          opacity: 0;
+          transform: translate(1.4rem, 13.8rem) scale(0.7);
+        }
+        30%,
+        38% {
+          opacity: 1;
+          transform: translate(1.4rem, 13.2rem) scale(1);
+        }
+        44% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes install-glow {
+        0%,
+        40% {
+          box-shadow: none;
+          outline: 0;
+        }
+        44%,
+        58% {
+          box-shadow: 0 0 0 3px rgba(232, 197, 106, 0.55);
+        }
+        66%,
+        100% {
+          box-shadow: none;
+        }
+      }
+
+      @keyframes hand-alert {
+        0%,
+        58% {
+          opacity: 0;
+          transform: translate(5.2rem, 10.4rem) scale(0.7);
+        }
+        64%,
+        74% {
+          opacity: 1;
+          transform: translate(5.2rem, 9.7rem) scale(1);
+        }
+        80% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes banner-in {
+        0%,
+        72% {
+          opacity: 0;
+          transform: translateY(-140%);
+        }
+        78%,
+        92% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-140%);
+        }
+      }
+
+      .playing .hand.share {
+        animation: hand-share 12s var(--ease) infinite;
+      }
+      .playing .sheet {
+        animation: sheet-in 12s var(--ease) infinite;
+      }
+      .playing .hand.home {
+        animation: hand-home 12s var(--ease) infinite;
+      }
+      .playing .hub-card.alerts {
+        animation: install-glow 12s var(--ease) infinite;
+      }
+      .playing .hand.alert {
+        animation: hand-alert 12s var(--ease) infinite;
+      }
+      .playing .banner {
+        animation: banner-in 12s var(--ease) infinite;
+      }
+
+      .device-tabs {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+      }
+
+      .device-tabs button {
+        border: 1px solid var(--frame);
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 999px;
+        padding: 0.35rem 0.75rem;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        font-size: 0.78rem;
+        cursor: pointer;
+      }
+
+      .device-tabs button[aria-pressed="true"] {
+        background: var(--leaf-deep);
+        color: #f4faf6;
+        border-color: transparent;
+      }
+
+      [data-device="android"] .ios-only,
+      [data-device="desktop"] .ios-only {
+        display: none;
+      }
+      [data-device="ios"] .android-only,
+      [data-device="desktop"] .android-only {
+        display: none;
+      }
+      [data-device="ios"] .desktop-only,
+      [data-device="android"] .desktop-only {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <p class="meta">YOUNGO Hub · COY alerts</p>
+      <h1 class="brand">Turn on COY notifications</h1>
+      <p class="lede">
+        Watch the loop, then open alerts so COY organisers can reach you about
+        notices, session moves, and extra events.
+      </p>
+
+      <div class="stage" id="stage" data-device="ios">
+        <div class="phone playing" id="phone" aria-label="Animated notification setup">
+          <div class="screen">
+            <div class="hub-bar">
+              <span>YOUNGO Hub</span>
+              <span>COY</span>
+            </div>
+            <div class="hub-card">
+              <h2>Conference of Youth</h2>
+              <p>
+                Live alerts for notices, session moves, and extra events from
+                COY organisers.
+              </p>
+            </div>
+            <div class="hub-card alerts">
+              <h2>Device alerts</h2>
+              <p>Turn on banners for this phone.</p>
+            </div>
+            <div class="banner" aria-hidden="true">
+              <strong>COY · Room change</strong>
+              <span>Plenary moves to Hall B in 10 minutes.</span>
+            </div>
+            <div class="sheet ios-only" aria-hidden="true">
+              <div class="row">Copy</div>
+              <div class="row accent"><span class="dot"></span> Add to Home Screen</div>
+              <div class="row">Find on Page</div>
+            </div>
+            <div class="hand share ios-only" aria-hidden="true"></div>
+            <div class="hand home ios-only" aria-hidden="true"></div>
+            <div class="hand alert" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="device-tabs" role="tablist" aria-label="Device">
+            <button type="button" data-set="ios" aria-pressed="true">iPhone</button>
+            <button type="button" data-set="android" aria-pressed="false">Android</button>
+            <button type="button" data-set="desktop" aria-pressed="false">Laptop</button>
+          </div>
+
+          <ol class="steps" id="steps">
+            <li class="active ios-only" data-step="0">
+              <span class="n">1</span>
+              <div>
+                <strong>Open in Safari</strong>
+                <span>Web alerts on iPhone need the Home Screen app, not a Safari tab.</span>
+              </div>
+            </li>
+            <li class="ios-only" data-step="1">
+              <span class="n">2</span>
+              <div>
+                <strong>Share → Add to Home Screen</strong>
+                <span>Tap Share, then Add to Home Screen, then Add.</span>
+              </div>
+            </li>
+            <li class="ios-only" data-step="2">
+              <span class="n">3</span>
+              <div>
+                <strong>Open Hub from the icon</strong>
+                <span>Sign in, open Conference of Youth, then turn on alerts.</span>
+              </div>
+            </li>
+            <li class="android-only" data-step="0">
+              <span class="n">1</span>
+              <div>
+                <strong>Optional: Install app</strong>
+                <span>Accept Install if Chrome offers it. Installing is optional on Android.</span>
+              </div>
+            </li>
+            <li class="android-only" data-step="1">
+              <span class="n">2</span>
+              <div>
+                <strong>Turn on alerts</strong>
+                <span>On Profile → Alerts, tap Turn on alerts and choose Allow.</span>
+              </div>
+            </li>
+            <li class="android-only" data-step="2">
+              <span class="n">3</span>
+              <div>
+                <strong>Stay ready for COY pings</strong>
+                <span>Organizers can page session changes straight to your banner.</span>
+              </div>
+            </li>
+            <li class="desktop-only" data-step="0">
+              <span class="n">1</span>
+              <div>
+                <strong>Open Profile → Alerts</strong>
+                <span>Use the same browser you will keep signed in on during COY.</span>
+              </div>
+            </li>
+            <li class="desktop-only" data-step="1">
+              <span class="n">2</span>
+              <div>
+                <strong>Allow notifications</strong>
+                <span>Choose Allow, then confirm the OS notification setting if asked.</span>
+              </div>
+            </li>
+            <li class="desktop-only" data-step="2">
+              <span class="n">3</span>
+              <div>
+                <strong>Keep the browser available</strong>
+                <span>The Hub tab can be closed; the browser should stay installed.</span>
+              </div>
+            </li>
+          </ol>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="/profile#alerts">Turn on alerts</a>
+            <a class="btn btn-secondary" href="/groups/coy">Open COY section</a>
+            <button class="replay" type="button" id="replay">Replay animation</button>
+          </div>
+          <p class="meta">
+            Setup is separate on every browser and device. iOS / iPadOS 16.4+.
+          </p>
+        </div>
+      </div>
+    </main>
+    <script>
+      const stage = document.getElementById("stage");
+      const phone = document.getElementById("phone");
+      const steps = [...document.querySelectorAll("#steps li")];
+      const tabs = [...document.querySelectorAll(".device-tabs button")];
+
+      function setDevice(device) {
+        stage.dataset.device = device;
+        tabs.forEach((tab) =>
+          tab.setAttribute("aria-pressed", String(tab.dataset.set === device)),
+        );
+        highlight(0);
+        restart();
+      }
+
+      function visibleSteps() {
+        return steps.filter((step) => step.offsetParent !== null);
+      }
+
+      function highlight(index) {
+        const visible = visibleSteps();
+        visible.forEach((step, i) =>
+          step.classList.toggle("active", i === index),
+        );
+      }
+
+      function restart() {
+        phone.classList.remove("playing");
+        void phone.offsetWidth;
+        phone.classList.add("playing");
+      }
+
+      tabs.forEach((tab) =>
+        tab.addEventListener("click", () => setDevice(tab.dataset.set)),
+      );
+      document.getElementById("replay").addEventListener("click", restart);
+
+      // Sync step highlight with the 12s animation loop.
+      let started = performance.now();
+      function tick(now) {
+        const t = ((now - started) % 12000) / 12000;
+        const index = t < 0.28 ? 0 : t < 0.58 ? 1 : 2;
+        highlight(index);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      document.getElementById("replay").addEventListener("click", () => {
+        started = performance.now();
+      });
+    </script>
+  </body>
+</html>

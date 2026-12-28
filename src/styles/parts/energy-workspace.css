@@ -1,0 +1,332 @@
+/* Energy's renewable-system illustration uses the Hub palette in both themes. */
+.energyHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-6);
+  padding: clamp(24px, 4vw, 48px);
+  margin-top: var(--space-4);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--radius-modal);
+  background: var(--hub-surface);
+  overflow: hidden;
+}
+
+.energyEyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.energyHero h1 {
+  margin-block: 14px;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.energyHeroLead {
+  max-width: 32ch;
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.4;
+  font-weight: 550;
+  text-wrap: balance;
+}
+
+.energyHeroDescription {
+  max-width: 48ch;
+  margin-top: var(--space-4);
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.energyHeroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.energyHeroHint {
+  color: var(--text-3);
+  margin-top: var(--space-3);
+  font-size: var(--text-caption);
+  line-height: 1.6;
+}
+
+.energyHeroVisual {
+  min-width: 0;
+  padding: var(--space-4) 0;
+  background: radial-gradient(
+    ellipse at center,
+    var(--accent-tint),
+    transparent 70%
+  );
+}
+
+.energyLandscape {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.energySun {
+  fill: var(--warn-tint);
+  stroke: var(--warn);
+  stroke-width: 1.5;
+}
+.energyHillBack {
+  fill: var(--accent-tint);
+}
+.energyHillFront {
+  fill: var(--bg-raised);
+}
+.energyStructure {
+  stroke: var(--accent);
+}
+.energyConnection {
+  stroke: var(--border-strong);
+}
+.energyLandscapeCaption {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  color: var(--text-3);
+  font-size: var(--text-caption);
+}
+.energyLandscapeCaption span + span::before {
+  content: '·';
+  margin-right: var(--space-3);
+}
+
+.energySectionLead {
+  max-width: 65ch;
+  margin-bottom: var(--space-4);
+}
+.energyBriefingGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-4);
+}
+.energyBriefingCard {
+  background: var(--hub-surface);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.energyBriefingCard summary {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  list-style: none;
+  cursor: pointer;
+  transition: background var(--motion-standard);
+}
+.energyBriefingCard summary::-webkit-details-marker {
+  display: none;
+}
+.energyBriefingCard summary:hover {
+  background: var(--hub-raised);
+}
+.energyBriefingCard summary:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius-card);
+}
+.energyTopicIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+  border-radius: var(--radius-control);
+}
+.energyTopicCopy {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.energyTopicLabel {
+  color: var(--text-3);
+  font-size: var(--text-caption);
+}
+.energyTopicCopy h3 {
+  font-size: 18px;
+  line-height: 1.35;
+}
+.energyTopicSummary {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.energyTopicToggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.energyBriefingCard[open] .energyTopicToggle svg {
+  transform: rotate(180deg);
+}
+.energyBriefingCard ul {
+  padding: var(--space-5) var(--space-6) var(--space-6) 42px;
+  border-top: 1px solid var(--hub-border);
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.energyBriefingCard li + li {
+  margin-top: var(--space-3);
+}
+.energySourceNote {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--border-strong);
+  color: var(--text-3);
+  font-size: var(--text-caption);
+  line-height: 1.6;
+}
+.energyMemberSteps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+  margin-top: var(--space-4);
+}
+.energyMemberSteps li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-control);
+  background: var(--hub-raised);
+}
+.energyMemberSteps svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.energyMemberSteps p {
+  margin-top: var(--space-2);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.workspaceReplay {
+  margin-top: var(--space-4);
+}
+.workspaceReplayHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.workspaceReplayHeader > div {
+  flex: 1;
+  min-width: min(100%, 220px);
+}
+.workspaceReplayHeader h2 {
+  font-size: 17px;
+}
+.workspaceReplayBody {
+  margin-top: var(--space-5);
+}
+.workspaceReplayBody > h3 {
+  margin-block: var(--space-5) var(--space-3);
+}
+
+/* This concise course grows with its contents instead of cropping a fixed slide. */
+.jtDeck[data-course='energy-introduction-v1'] .jtStage {
+  aspect-ratio: auto;
+}
+.jtDeck[data-course='energy-introduction-v1'] .jtFace {
+  height: auto;
+  min-height: 360px;
+  padding-bottom: 48px;
+}
+@container (max-width: 600px) {
+  .jtDeck[data-course='energy-introduction-v1'] .jtFace {
+    min-height: 280px;
+    padding: 20px 16px 48px;
+  }
+  .jtDeck[data-course='energy-introduction-v1'] .jtPoints--cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jtDeck[data-course='energy-introduction-v1'] .jtPoints {
+    gap: var(--space-3);
+  }
+  .jtDeck[data-course='energy-introduction-v1'] .jtPoints li {
+    padding: var(--space-3);
+    gap: var(--space-2);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .energyHero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .energyHeroVisual {
+    max-width: 340px;
+    width: 100%;
+    justify-self: center;
+    padding: 0;
+  }
+  .energyBriefingGrid,
+  .energyMemberSteps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .energyBriefingCard summary {
+    padding: var(--space-5);
+  }
+}
+@media (max-width: 420px) {
+  .energyHero {
+    padding: var(--space-5);
+  }
+  .energyHeroActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .energyBriefingCard summary {
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+  .energyTopicIcon {
+    width: 38px;
+    height: 38px;
+  }
+  .workspaceReplayHeader > .btn {
+    width: 100%;
+  }
+}
+
+@container detail-page (max-width: 720px) {
+  .energyHero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .energyHeroVisual {
+    max-width: 340px;
+    width: 100%;
+    justify-self: center;
+    padding: 0;
+  }
+  .energyBriefingGrid,
+  .energyMemberSteps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

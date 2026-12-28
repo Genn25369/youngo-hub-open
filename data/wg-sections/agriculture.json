@@ -1,0 +1,127 @@
+{
+  "slug": "agriculture",
+  "name": "Food & Agriculture",
+  "monogram": "AG",
+  "focusLine": "Youth advocacy on climate-resilient food systems, agriculture negotiations, and the Food & Agriculture Academy on the road to COP31.",
+  "tags": ["Agriculture", "Food systems"],
+  "logo": "/wg/agriculture/logo-512.webp",
+  "logoAlt": "YOUNGO Food & Agriculture Working Group logo",
+  "cadenceNote": "Food & Agriculture Academy: eight virtual sessions July–December 2026, paused in November while YOUNGO is at COP31.",
+  "groupUrl": "https://linktr.ee/youngofoodandagriculture",
+  "resources": [
+    {
+      "label": "WG onboarding form",
+      "description": "Public onboarding for Food & Agriculture (Contact Points Bruna, Imran, Laureen). Requires YOUNGO membership first.",
+      "url": "https://docs.google.com/forms/d/e/Example0000000000000000000000000000000000000000000000011/viewform"
+    },
+    {
+      "label": "Members handbook",
+      "description": "New-member handbook: structure, channels, and how to contribute.",
+      "url": "https://docs.google.com/document/d/Example0000000000000000000000000000000000012/edit?usp=sharing"
+    },
+    {
+      "label": "Food & Agriculture Linktree",
+      "description": "Onboarding form, website, publications, Instagram, and LinkedIn.",
+      "url": "https://linktr.ee/youngofoodandagriculture"
+    },
+    {
+      "label": "LinkedIn — YOUNGO Food & Agriculture",
+      "description": "Academy session notices, GYS consultations, and UNCCD COP17 engagement.",
+      "url": "https://www.linkedin.com/company/youngo-food-agriculture"
+    },
+    {
+      "label": "Instagram — @youngo.foodandagriculture",
+      "description": "Public WG and Academy updates, including 2026 Contact Point announcement.",
+      "url": "https://www.instagram.com/youngo.foodandagriculture/"
+    },
+    {
+      "label": "YouTube — YOUNGOAgriFood",
+      "description": "Academy session recordings, dubbed in French, Spanish, Arabic, and Portuguese.",
+      "url": "https://www.youtube.com/@YOUNGOAgriFood"
+    },
+    {
+      "label": "Food & Agriculture WG site",
+      "description": "Live site the Hub archive was taken from on 4 October 2026: Academy, publications, and the youth project map.",
+      "url": "https://youngoagrifood.com/"
+    },
+    {
+      "label": "Youth project map",
+      "description": "Youth-led food, agriculture, and climate initiatives compiled for the Sharm el-Sheikh Joint Work online portal.",
+      "url": "https://www.google.com/maps/d/viewer?mid=1phrpDWYSU6BxiWfksMmaXjtn_TcRnxE&usp=sharing"
+    },
+    {
+      "label": "UNFCCC — agriculture and food security",
+      "description": "Sharm el-Sheikh joint work on implementation of climate action on agriculture and food security (SJWA).",
+      "url": "https://unfccc.int/topics/land-use/workstreams/agriculture"
+    },
+    {
+      "label": "YOUNGO youth-led projects compilation (UNFCCC)",
+      "description": "Official UNFCCC posting of the YOUNGO Food & Agriculture compilation (SJWA, Dec 2025).",
+      "url": "https://unfccc.int/documents/655286"
+    },
+    {
+      "label": "Submission to SSJW Workshop 2",
+      "description": "Accessing means of implementation for climate action in agriculture and food security. 2026.",
+      "url": "https://drive.google.com/file/d/Example00000000000000000000000013/view"
+    },
+    {
+      "label": "Position Paper on Food & Agriculture: SB64",
+      "description": "Demands for SB64 on the road to COP31. 2026.",
+      "url": "https://drive.google.com/file/d/Example00000000000000000000000014/view"
+    },
+    {
+      "label": "Food Systems Call to Action",
+      "description": "Statement of action demanding co-design, co-funding, and co-accountability.",
+      "url": "https://drive.google.com/file/d/Example00000000000000000000000015/view"
+    },
+    {
+      "label": "Youth project compilation (Vol. 1, 2025)",
+      "description": "Youth-led projects from more than 20 countries. 106 pages. Submitted toward the Sharm el-Sheikh online portal.",
+      "url": "https://drive.google.com/file/d/Example00000000000000000000000016/view"
+    },
+    {
+      "label": "YOUNGO Global Youth Statement 2025",
+      "description": "Constituency Global Youth Statement for 2025, across every working group.",
+      "url": "https://drive.google.com/file/d/Example00000000000000000000000017/view"
+    },
+    {
+      "label": "Global Youth Statement 2025: Food & Agriculture",
+      "description": "The working group’s thematic demands for COP30.",
+      "url": "https://drive.google.com/file/d/Example00000000000000000000000018/view"
+    },
+    {
+      "label": "Position Paper on Food & Agriculture: SB62",
+      "description": "Demands for SB62, including the Ocean and Climate Change Dialogue. June 2025.",
+      "url": "https://drive.google.com/file/d/Example00000000000000000000000019/view"
+    },
+    {
+      "label": "Cross-constituency letter to the COP30 Presidency",
+      "description": "27 May 2025 letter on a Just Transition in food and agriculture, co-signed with the Women and Gender constituency and Environmental NGOs.",
+      "url": "https://drive.google.com/file/d/Example00000000000000000000000020/view"
+    },
+    {
+      "label": "Submission to SSJW Workshop 1",
+      "description": "Systemic and holistic approaches to climate action on agriculture and food security. Early 2025.",
+      "url": "https://drive.google.com/file/d/Example00000000000000000000000021/view"
+    }
+  ],
+  "onboarding": {
+    "presentation": [
+      "The Food & Agriculture Working Group works for youth participation in climate negotiations and for climate-resilient food systems, with food and nutrition security, environmental justice, and the leadership of young farmers, women, and Indigenous youth.",
+      "2026 Contact Points are Example Person 36, Example Person 37, and Example Person 38. Register as a YOUNGO member, complete the onboarding form, then read the members handbook.",
+      "The 2026 Academy is eight virtual sessions from July to December, paused in November for COP31. It is free for anyone under 35, and a certificate needs 75% attendance.",
+      "This Hub page holds the working group’s publications, Academy sessions, youth project map, and photographs from youngoagrifood.com."
+    ],
+    "rules": [
+      "The onboarding form requires constituency membership before WG onboarding.",
+      "Academy sessions are free and open to anyone under 35; 75% attendance is required for a certificate.",
+      "Questions go to the WG inbox, not personal emails.",
+      "Credit collective publications. Do not present a working-group paper as a personal position."
+    ]
+  },
+  "directory": {
+    "roleTitle": "Food & Agriculture WG",
+    "description": "2026 Contact Points: Example Person 36, Example Person 37, Example Person 38. Join via the WG onboarding form · youngoagrifood.com · Linktree youngofoodandagriculture · Instagram @youngo.foodandagriculture.",
+    "publicEmail": "contact-64@example.org"
+  }
+}

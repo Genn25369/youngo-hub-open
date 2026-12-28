@@ -1,0 +1,100 @@
+/* Motion follows placement: anchored menus drop from their trigger,
+   and centered dialogs fade gently in place without sliding across the screen. */
+
+@keyframes hubFadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hubFadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hubPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--motion-shift) * -1));
+  }
+}
+
+@keyframes hubDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-shift));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hubDialogOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(var(--motion-shift));
+  }
+}
+
+@keyframes hubSheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Full-viewport backdrops never move with their surface. */
+.sheetBackdrop,
+.paletteBackdrop,
+.notifPopoverBackdrop,
+.routePeek::backdrop {
+  animation: hubFadeIn var(--motion-fast) var(--motion-ease) both;
+}
+
+.palette {
+  animation: hubFadeIn var(--motion-standard) var(--motion-ease) both;
+}
+
+/* These surfaces all sit anchored to their controls; no diagonal drift or zoom. */
+.comboMenu,
+.addCalPanel,
+.subscribePanel,
+.notifPopover,
+.siteMobileNav,
+.sheet {
+  animation: hubPopoverIn var(--motion-standard) var(--motion-ease-out) both;
+}
+
+/* Centered focused dialogs fade gently in place. */
+.routePeek[open] {
+  animation: hubDialogIn var(--motion-standard) var(--motion-ease-out) both;
+}
+
+.routePeek[open][data-closing] {
+  animation: hubDialogOut var(--motion-fast) var(--motion-ease) both;
+  pointer-events: none;
+}
+
+.notifPopover.is-sheet {
+  animation: hubSheetUp var(--motion-panel) var(--motion-ease-out) both;
+}
+
+.routePeek[data-closing]::backdrop {
+  animation: hubFadeOut var(--motion-fast) var(--motion-ease) both;
+}
+
+@media (max-width: 640px) {
+  .routePeek[open] {
+    animation: hubSheetUp var(--motion-panel) var(--motion-ease-out) both;
+  }
+}

@@ -1,0 +1,856 @@
+/* Member work and management views use the available content width. */
+.platform,
+.workspacePage,
+.cpIndex,
+.trackDesk,
+.statementDesk,
+.reviewDesk,
+.filingDesk,
+.roleFields,
+.membershipQueueCard {
+  container-type: inline-size;
+  min-width: 0;
+}
+:is(
+    .platform,
+    .workspacePage,
+    .mcConsole,
+    .reviewDesk,
+    .trackDesk,
+    .filingDesk,
+    .notifPage,
+    .intelligencePage,
+    .statementDesk,
+    .helpPage
+  )
+  :is(
+    .meta,
+    .metaMuted,
+    .chip,
+    .pill,
+    .btn,
+    .inlineLink,
+    .mcPill,
+    .agendaFilter,
+    .filingMeta,
+    .filingSummary,
+    .filingPortal,
+    .intelligenceTrust small
+  ) {
+  font-size: var(--text-sm);
+}
+:is(
+    .platform,
+    .workspacePage,
+    .mcConsole,
+    .reviewDesk,
+    .trackDesk,
+    .filingDesk,
+    .notifPage,
+    .intelligencePage,
+    .statementDesk,
+    .helpPage
+  )
+  :is(
+    .btn,
+    .pill,
+    .agendaFilter,
+    .wgSpaceTab,
+    .wgSwitcherTrigger,
+    .backLink,
+    .wgPinBtn,
+    .input,
+    .jtDeckNav
+  ),
+.deskDisclosure summary,
+.mandateRow summary,
+.bodyRecord summary,
+.focalNav .btn,
+.roleFields .btn,
+.adminAccount .btn {
+  min-height: 44px;
+  white-space: normal;
+}
+:is(
+    .platform,
+    .workspacePage,
+    .trackDesk,
+    .statementDesk,
+    .cpIndex,
+    .roleFields,
+    .membershipQueueCard,
+    .adminAccount,
+    .focalLinks,
+    .deskDisclosure
+  )
+  :is(h2, h3, p, .btn, .chip, summary, .meta, .input) {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
+:is(
+    .platform,
+    .workspacePage,
+    .trackDesk,
+    .cpIndex,
+    .membershipQueueCard,
+    .adminAccount
+  )
+  :is(.card, .section, .stack, .rowGap, .field) {
+  min-width: 0;
+}
+:is(
+    .platform,
+    .workspacePage,
+    .trackDesk,
+    .cpIndex,
+    .filingDesk,
+    .notifPage,
+    .reviewDesk,
+    .helpPage
+  )
+  .empty {
+  padding: var(--space-4);
+  gap: var(--space-2);
+}
+:is(
+    .platform,
+    .workspacePage,
+    .trackDesk,
+    .cpIndex,
+    .filingDesk,
+    .notifPage,
+    .reviewDesk,
+    .helpPage
+  )
+  h2 {
+  font-size: var(--text-title-sm);
+}
+:is(
+    .platform,
+    .workspacePage,
+    .trackDesk,
+    .cpIndex,
+    .filingDesk,
+    .notifPage,
+    .reviewDesk,
+    .helpPage,
+    .intelligencePage
+  )
+  h1 {
+  font-size: clamp(26px, 2.2vw, 30px);
+}
+.deskTools,
+.focalNav,
+.courseMeter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.deskTools input.input {
+  flex: 2 1 230px;
+}
+.deskTools select.input {
+  flex: 1 1 165px;
+  width: auto;
+  min-width: 0;
+  text-transform: capitalize;
+}
+.deskDisclosure {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 0 var(--space-4);
+  min-width: 0;
+}
+.deskDisclosure[open] {
+  padding-bottom: var(--space-3);
+}
+.deskDisclosure > summary,
+.mandateRow summary,
+.bodyRecord summary,
+.filingDesk details summary {
+  cursor: pointer;
+  color: var(--text-1);
+  font-weight: 600;
+  padding-block: var(--space-3);
+  min-height: 44px;
+}
+.platform.stack,
+.platform section.stack {
+  gap: var(--space-3);
+}
+.platform .cardGrid,
+.trackDesk .cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: var(--space-3);
+  grid-auto-rows: auto;
+}
+.platform .entityCard,
+.trackDesk .entityCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  align-items: stretch;
+}
+.platform .bodyRecord > details:first-of-type,
+.trackDesk .cardBody .pillRow {
+  margin-top: auto;
+}
+.platform .bodyRecord > .rowGap {
+  flex-wrap: wrap;
+}
+.mandateRows {
+  display: grid;
+  gap: var(--space-2);
+}
+.mandateRow.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  overflow-wrap: anywhere;
+}
+.mandateRow > details {
+  grid-column: 1/-1;
+  margin: 0;
+  padding: 0;
+}
+.mandateRow h3 {
+  font-size: var(--text-body);
+}
+.mandateStatus {
+  font-size: var(--text-sm);
+  text-transform: capitalize;
+  color: var(--text-3);
+  justify-self: start;
+}
+.mandateStatus[data-term='active'] {
+  color: var(--accent);
+}
+.mandateStatus[data-term='expired'] {
+  text-decoration: line-through;
+}
+.mandateStatus[data-term='upcoming'] {
+  border-bottom: 2px dotted;
+}
+.platform .platformTaskFilters,
+.trackDesk .pillRow,
+.reviewDesk .pillRow,
+.filingDesk .pillRow,
+.queueToolbar .pillRow,
+.notifPage .agendaFilters {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: visible;
+  gap: var(--space-2);
+  padding: 0;
+}
+.workspacePage .wgSpaceBar {
+  border: 0;
+  padding: 0;
+  margin-bottom: var(--space-3);
+}
+.workspacePage .wgSpaceTabsRow {
+  margin-bottom: var(--space-2);
+  position: static;
+}
+.workspacePage .workspaceUnlocked {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+}
+.workspacePage .workspaceStatusCard {
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+}
+.workspaceStatusCard .rowGap > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.workspaceStatusCard h3 {
+  font-size: var(--text-sm);
+}
+.workspacePage .workspaceLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.workspaceLayout :is(.section, .workspaceChannelCard, .card) {
+  margin: 0;
+  min-width: 0;
+}
+.workspaceLayout
+  :is(
+    .workspaceMain,
+    .workspaceSide,
+    .workspaceContactGrid,
+    .groupResourceGroups,
+    .cardGrid
+  ) {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.workspaceSide .workspaceChannelCard {
+  min-height: 48px;
+  height: auto;
+}
+.workspacePage :is(.workspaceReplay, .workspaceOnboarding, .wgOnboard) {
+  padding: var(--space-3);
+  margin: 0;
+  gap: var(--space-3);
+}
+.workspacePage .workspaceOnboardingSteps {
+  align-items: start;
+  gap: var(--space-3);
+}
+.workspacePage .workspaceOnboardingStep {
+  min-width: 0;
+  padding: var(--space-3);
+}
+.workspacePage :is(.wgOnboardHead, .workspaceOnboardingHeader) {
+  margin: 0;
+  padding: 0;
+}
+.workspacePage .wgOnboardLead {
+  font-size: var(--text-body);
+  max-width: none;
+}
+.courseMeter {
+  margin-block: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.courseMeter progress {
+  flex: 1;
+  min-width: 0;
+  height: 12px;
+}
+.workspacePage .jtDeck {
+  max-width: 800px;
+  margin-inline: auto;
+  width: 100%;
+}
+.workspacePage .jtDeckNav {
+  width: 44px;
+  height: 44px;
+}
+.workspacePage .jtStage {
+  aspect-ratio: auto;
+  overflow: hidden;
+  min-width: 0;
+}
+.workspacePage .jtFace {
+  height: auto;
+  min-height: 260px;
+  padding: var(--space-4);
+  overflow-wrap: anywhere;
+}
+.workspacePage .jtCoverCopy h3 {
+  font-size: clamp(26px, 4cqw, 32px);
+}
+.workspacePage .jtFace--cover {
+  overflow: hidden;
+  border-radius: inherit;
+}
+.workspacePage .jtCoverCopy {
+  max-width: 90%;
+}
+.workspacePage .jtFace--cover .jtMark {
+  position: relative;
+  top: auto;
+  right: auto;
+  margin-left: auto;
+}
+.workspacePage .jtFace--cover .jtMark img {
+  max-width: 96px;
+}
+.workspacePage .jtFace--cover {
+  display: grid;
+  align-content: center;
+}
+.workspacePage .jtFace--cover:before,
+.workspacePage .jtFace--cover:after {
+  max-width: 84px;
+  max-height: 84px;
+}
+.workspacePage .jtDots {
+  flex-wrap: wrap;
+}
+.workspacePage .jtDeckFrame {
+  align-items: start;
+}
+.workspacePage .jtDeckNav {
+  margin-top: var(--space-3);
+}
+.statementDesk .gysBrand {
+  grid-template-columns: minmax(0, 1fr) 130px;
+  padding: var(--space-4);
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.statementDesk .gysBrandTitle {
+  flex-flow: row wrap;
+  gap: var(--space-2);
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.1;
+}
+.statementDesk .gysBrandYear {
+  font-size: 32px;
+  margin-top: 0;
+}
+.statementDesk .gysBrandCopy {
+  min-width: 0;
+  gap: var(--space-2);
+}
+.statementDesk .gysBrandLead {
+  font-size: var(--text-body);
+}
+.statementDesk .gysBrandFlower {
+  max-width: 130px;
+  order: 0;
+}
+.statementDesk .gysBrandActions {
+  margin-top: var(--space-2);
+}
+.filingDesk .filingBody {
+  overflow-wrap: anywhere;
+}
+.filingDesk .filingList li {
+  align-items: start;
+}
+.filingDesk .filingDate {
+  font-size: var(--text-sm);
+}
+.filingDesk .filingPortal {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.trackDesk .cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+}
+.trackDesk .catalogSearchRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.intelligencePage .intelligenceTrust :is(small, span) {
+  font-size: var(--text-sm);
+}
+.notifPage .notifToolbar {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.notifPage .inlineLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.helpPage .helpActionGrid,
+.focalLinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 365px), 1fr));
+  gap: var(--space-3);
+}
+.helpPage .helpActionCard {
+  align-items: center;
+  margin: 0;
+}
+.helpPage .deskDisclosure + .deskDisclosure {
+  margin-top: var(--space-2);
+}
+.focalNav {
+  margin-block: var(--space-3);
+}
+.focalNav .btn {
+  flex: 1 1 140px;
+}
+[id^='focal-'] {
+  scroll-margin-top: var(--space-4);
+}
+#focal-3 .cardGrid,
+.cpIndex .cardGrid {
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  grid-auto-rows: auto;
+}
+.cpIndex .mcSection > .input {
+  margin-bottom: var(--space-3);
+}
+.cpIndex .mcSection .entityCard,
+#focal-3 .entityCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 0;
+  height: auto;
+  padding: var(--space-3);
+}
+.cpIndex .mcWgFocus {
+  display: none;
+}
+.cpIndex :is(.mcWgCta, .mcWgMeta, .mcWgTileTop) {
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+.cpIndex .mcWgTileTop {
+  gap: var(--space-2);
+}
+.cpIndex .mcPill {
+  white-space: normal;
+}
+.cpIndex .metricGrid,
+main:has(.focalNav, .membershipQueueCard) .metricGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 154px), 1fr));
+  gap: var(--space-2);
+}
+:is(.cpIndex, main:has(.focalNav, .membershipQueueCard)) .metricCard {
+  min-height: 0;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  overflow-wrap: anywhere;
+}
+main .cardGrid:has(> .adminAccount) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+main .adminAccount.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  overflow-wrap: anywhere;
+}
+main .adminAccountFooter {
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+main .adminTools {
+  gap: var(--space-2);
+}
+main .adminFilters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: var(--space-2);
+}
+@media (min-width: 1050px) {
+  main .roleFields.stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  main .roleFields > .field:has(textarea),
+  main .roleFields > p,
+  main .roleFields > .btn {
+    grid-column: 1/-1;
+  }
+  main .membershipQueueCard:has(.membershipResponses[open]) {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 1.4fr);
+    align-items: start;
+    gap: var(--space-3);
+  }
+  main .membershipQueueCard:has(.membershipResponses[open]) .queueRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main .membershipQueueCard .membershipResponses {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+@container (max-width:52rem) {
+  .workspacePage .workspaceLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cpIndex .mcSection .entityCard {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .cpIndex .mcWgTileTop {
+    display: none;
+  }
+  .cpIndex .mcWgMeta {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .cpIndex .mcWgCta {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+@container (max-width:40rem) {
+  .mandateRow.card,
+  .trackDesk .catalogSearchRow,
+  .statementDesk .gysBrand {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .statementDesk .gysBrandFlower {
+    display: none;
+  }
+  .workspacePage :is(.wgSpaceTop, .wgSpaceActions, .wgSpaceTab) {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+  .workspacePage .wgSpaceTab {
+    padding-inline: var(--space-1);
+  }
+  .workspacePage .jtDeckFrame {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .workspacePage .jtStage {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .workspacePage .jtDeckNav {
+    grid-row: 1;
+    margin: 0;
+  }
+  .workspacePage .jtDeckNav:first-child {
+    grid-column: 2;
+  }
+  .workspacePage .jtDeckNav:last-child {
+    grid-column: 3;
+  }
+  .workspacePage .jtFace {
+    padding: var(--space-3);
+  }
+  .workspacePage .jtCoverCopy {
+    max-width: 100%;
+  }
+  .cpIndex .mcSectionHead {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .cpIndex .metricGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1049px) {
+  main .adminAccount.card,
+  #focal-3 .entityCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* UNFCCC list result on an organisation's application card. */
+.unfcccCheck {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--info-tint);
+}
+.unfcccCheck > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--info);
+}
+.unfcccCheck[data-warn] {
+  background: var(--warn-tint);
+}
+.unfcccCheck[data-warn] > svg {
+  color: var(--warn);
+}
+.unfcccCheckTitle {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* Role request review queue: New / Sent back / Done, grouped by team. */
+.rqQueue {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.rqTabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-chip);
+  background: var(--bg-raised);
+}
+
+.rqTab {
+  min-height: 44px;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: var(--radius-chip);
+  background: transparent;
+  color: var(--text-1);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rqTab.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.rqCount {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rqTab.is-active .rqCount {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+
+.rqPanel {
+  display: grid;
+  gap: 18px;
+}
+
+.rqTeam {
+  display: grid;
+  gap: 8px;
+}
+
+.rqTeamTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.rqCards {
+  display: grid;
+  gap: 10px;
+}
+
+.rqCard {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card, 14px);
+  background: var(--bg-card);
+  color: var(--text-1);
+  min-width: 0;
+}
+
+.rqCard p {
+  margin: 0;
+}
+
+.rqCardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rqPerson {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.rqRole {
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.rqMeta {
+  color: var(--text-3);
+  font-size: 0.95rem;
+}
+
+.rqNote {
+  font-size: 0.95rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.rqNoteLabel {
+  font-weight: 600;
+}
+
+.rqBadge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.rqOutcome-denied {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.rqError {
+  color: var(--danger);
+}
+
+.rqActions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.rqNoteBox .rqActions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rqActions .btn {
+  min-height: 44px;
+  padding-inline: 8px;
+  font-size: 1rem;
+}
+
+.rqDeny {
+  color: var(--danger);
+}
+
+.rqNoteBox {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.rqNoteBox .input {
+  font-size: 1rem;
+}

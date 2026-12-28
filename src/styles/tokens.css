@@ -1,0 +1,420 @@
+/* YOUNGO Hub design tokens — the only file where interface colors live. */
+:root {
+  --bg-page: #e7eee9;
+  --bg-card: #ffffff;
+  --bg-raised: #dfe9e2;
+  --bg-popover: #ffffff;
+  --brand-surface: #ffffff;
+  --auth-gradient-start: #082b20;
+  --auth-gradient-end: #0e6445;
+  --auth-gradient-glow: #4ea474;
+  --auth-surface: #f3f8f3;
+  --auth-input: #ffffff;
+  --auth-ink: #18382b;
+  --auth-muted: #506557;
+  --auth-border: #7b9285;
+  --auth-accent: #006b4f;
+  --auth-accent-hover: #004f39;
+  --auth-accent-tint: #c8e8d5;
+  --auth-on-accent-tint: #004f39;
+  --auth-on-accent: #ffffff;
+  --auth-danger: #a32727;
+  --auth-danger-tint: #fbecec;
+  --auth-shadow: 0 24px 80px rgba(3, 35, 23, 0.24);
+  --hub-canvas: #f0f5f1;
+  --hub-surface: #ffffff;
+  --hub-raised: #e8f0eb;
+  --hub-nav-surface: #f7faf7;
+  --hub-border: #d4e1d8;
+  --hub-brand-surface: transparent;
+  --hub-shadow-hover: 0 6px 20px rgba(18, 52, 34, 0.07);
+  --hub-hero-start: var(--auth-gradient-start);
+  --hub-hero-end: var(--auth-gradient-end);
+  --hub-hero-ink: #f4faf5;
+  --hub-hero-muted: #cce5d5;
+  --hub-hero-accent: #a7f3cf;
+  --hub-hero-warn: #ffe0a3;
+  --hub-hero-metric: rgba(255, 255, 255, 0.08);
+  --hub-hero-metric-hover: rgba(255, 255, 255, 0.15);
+  --hub-hero-border: rgba(255, 255, 255, 0.2);
+  --mail-canvas: #f2f6f3;
+  --mail-accent: #087f5b;
+  --mail-ink: #14251d;
+  --mail-paper: #ffffff;
+  --text-1: #132b20;
+  --text-2: #354c3f;
+  --text-3: #4d6356;
+  --border: #d1ddd4;
+  --border-strong: #71887a;
+  --border-card: color-mix(in srgb, var(--border-strong) 55%, var(--border));
+  --accent: #006b4f;
+  --accent-hover: #004f39;
+  --on-accent: #ffffff;
+  --accent-tint: #c8e8d5;
+  --on-accent-tint: #004f39;
+  --success: #006b4f;
+  --success-tint: #c8e8d5;
+  --on-success-tint: #004f39;
+  --live: #65a30d;
+  --live-tint: #ecfccb;
+  --warn: #b45309;
+  --warn-tint: #fef3c7;
+  --danger: #b91c1c;
+  --danger-tint: #fee2e2;
+  --info: #0369a1;
+  --info-tint: #e0f2fe;
+  /* Content sits on flat surfaces; elevation is reserved for overlays. */
+  --shadow-card: none;
+  --shadow-popover: 0 4px 24px rgba(18, 32, 25, 0.14);
+  --shadow-sticky: 0 -8px 24px rgba(18, 32, 25, 0.08);
+  --overlay: rgba(10, 18, 14, 0.56);
+  --glow-accent: none;
+  --radius-chip: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-modal: 16px;
+  --content-max: 1480px;
+  --detail-max: 1120px;
+  --catalog-card-min: 300px;
+  --catalog-card-max: 1fr;
+  --catalog-columns: 4;
+  --text-measure: 62ch;
+  --card-padding: var(--space-4);
+  --section-gap: var(--space-5);
+  --motion-fast: 120ms;
+  --motion-standard: 180ms;
+  --motion-panel: 240ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-shift: 6px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --text-caption: 13px;
+  --text-sm: 14px;
+  --text-body: 16px;
+  --text-title-sm: 18px;
+  --text-title: 22px;
+  --text-display: clamp(28px, 2.5vw, 36px);
+  --font-size-sm: var(--text-sm);
+  --font-ui:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --font-display: var(--font-ui);
+  --font-mono: var(--font-ui);
+  --calendar-gys: #6d28d9;
+  --calendar-coordination: #4338ca;
+  --landing-canvas: var(--bg-page);
+  --landing-surface: var(--bg-card);
+  --landing-ink: var(--text-1);
+  --landing-teal: #62c4bb;
+  --landing-lime: #8bc65e;
+  --landing-forest: #1f6c38;
+  --landing-line: rgba(11, 46, 34, 0.14);
+  --landing-shadow: none;
+  /* Campaign door at /landingV2. Do not flip in dark theme — the photo
+     page has to stay ink, paper, and the wordmark greens. */
+  --landing-v2-ink: #0b2e22;
+  --landing-v2-paper: #f3f6f1;
+  --landing-v2-teal: #62c4bb;
+  --landing-v2-lime: #8bc65e;
+  --landing-v2-forest: #1f6c38;
+  /* Global Youth Statement artwork. Kept on the cream paper in dark theme. */
+  --gys-cream: #faf8f5;
+  --gys-sand: #f2ebe1;
+  --gys-ink: #0b2545;
+  --gys-ink-2: #2a3b54;
+  --gys-flame: #f94144;
+  --gys-orange: #f3722c;
+  --gys-cobalt: #277da1;
+  --gys-sunny: #f9c74f;
+}
+
+@media (max-width: 1599px) {
+  :root {
+    --catalog-columns: 3;
+  }
+}
+
+@media (max-width: 1240px) {
+  :root {
+    --catalog-columns: 2;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --card-padding: 14px;
+  }
+}
+
+@media (max-width: 620px) {
+  :root {
+    --catalog-columns: 1;
+    --card-padding: var(--space-3);
+  }
+}
+
+[data-theme='dark'] {
+  --hub-canvas: #0e1913;
+  --hub-surface: #182a20;
+  --hub-raised: #213a2b;
+  --hub-nav-surface: #13231a;
+  --hub-border: #34503e;
+  --hub-brand-surface: #f3f8f3;
+  --hub-shadow-hover: 0 6px 20px rgba(3, 15, 8, 0.2);
+  --bg-page: #0d1511;
+  --bg-card: #17271d;
+  --bg-raised: #22382b;
+  --bg-popover: #20392a;
+  --brand-surface: #ffffff;
+  --text-1: #f0f7f2;
+  --text-2: #c1d4c7;
+  --text-3: #a6bdae;
+  --border: #35533f;
+  --border-strong: #759985;
+  --accent: #66ddb0;
+  --accent-hover: #a7f3cf;
+  --on-accent: #062b1f;
+  --accent-tint: #183f30;
+  --on-accent-tint: #a7f3cf;
+  --success: #66ddb0;
+  --success-tint: #183f30;
+  --on-success-tint: #a7f3cf;
+  --live: #a3e635;
+  --live-tint: rgba(163, 230, 53, 0.12);
+  --warn: #fbbf24;
+  --warn-tint: rgba(245, 158, 11, 0.12);
+  --danger: #f87171;
+  --danger-tint: rgba(239, 68, 68, 0.12);
+  --info: #7dd3fc;
+  --info-tint: rgba(14, 165, 233, 0.12);
+  --shadow-card: none;
+  --shadow-popover: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --shadow-sticky: 0 -8px 24px rgba(0, 0, 0, 0.35);
+  --overlay: rgba(0, 0, 0, 0.68);
+  --glow-accent: none;
+  --calendar-gys: #c4b5fd;
+  --calendar-coordination: #a5b4fc;
+  --landing-canvas: var(--bg-page);
+  --landing-surface: var(--bg-card);
+  --landing-ink: var(--text-1);
+  --landing-teal: #72d1c8;
+  --landing-lime: #a5d978;
+  --landing-forest: #57b875;
+  --landing-line: rgba(165, 217, 120, 0.18);
+  --landing-shadow: none;
+}
+
+/* Christmas season, which members can turn off (src/lib/season.js). It only recolours the member
+   shell. Actions stay green, and berry and gold are decoration only, because
+   red and amber already mean danger and warning. */
+.shell[data-season='christmas'] {
+  --hub-canvas: #e6eff5;
+  --hub-surface: #ffffff;
+  --hub-raised: #dfeaf1;
+  --hub-nav-surface: #f4f9fc;
+  --hub-border: #c9dae5;
+  --christmas-berry: #c8323e;
+  --christmas-gold: #eeb23f;
+  --christmas-pine: #2c9a63;
+  --christmas-ice: #55aee0;
+  --christmas-wire: #47705c;
+  --christmas-snow: #ffffff;
+  --christmas-snow-shade: #b9d0df;
+  --christmas-flake: #b4cddd;
+  --christmas-berry-deep: #8f1f2b;
+  --christmas-ink: #1c2a30;
+  --christmas-pennant-ink: #ffffff;
+}
+
+[data-theme='dark'] .shell[data-season='christmas'] {
+  --hub-canvas: #0b1526;
+  --hub-surface: #142238;
+  --hub-raised: #1c2e49;
+  --hub-nav-surface: #0f1b2e;
+  --hub-border: #2f4663;
+  --christmas-berry: #ef5a63;
+  --christmas-gold: #ffcf70;
+  --christmas-pine: #4cc98a;
+  --christmas-ice: #8ad3fa;
+  --christmas-wire: #5d8a76;
+  --christmas-snow: #eaf4fb;
+  --christmas-snow-shade: #9dbbd0;
+  --christmas-flake: #58708c;
+  --christmas-berry-deep: #b03440;
+  --christmas-ink: #14202b;
+  --christmas-pennant-ink: #14202b;
+}
+
+/* Base */
+* {
+  box-sizing: border-box;
+  scrollbar-color: color-mix(in srgb, var(--text-3) 48%, transparent)
+    transparent;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  min-height: 32px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-3) 48%, transparent);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-2) 65%, transparent);
+  background-clip: padding-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scrollbar-gutter: stable;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-display);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-title);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+h3 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--text-title-sm);
+  line-height: 1.3;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin-block: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent-tint);
+  color: var(--text-1);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Fixed artwork palette shared by the working-group onboarding decks. */
+:root {
+  --jt-mint: #e7f6e4;
+  --jt-forest: #14632d;
+  --jt-deep: #0e4f24;
+  --jt-lime: #3c9a32;
+  --jt-ink: #24382c;
+  --jt-muted: #4d6556;
+  --jt-paper: #ffffff;
+  --jt-on-forest: #f4fbf4;
+  --jt-disabled-bg: #c5d7c8;
+  --jt-disabled-ink: #5d7264;
+  --jt-disabled-icon: #6d7f72;
+  --jt-cover-decoration: #1f8f3d;
+  --jt-cover-rule: #b7dfb4;
+  --jt-section-glow: #8fd36a;
+  --jt-section-start: #4caf3a;
+  --jt-section-middle: #2f9a34;
+  --jt-section-end: #1f8a3b;
+  --jt-dot: #b7cfc0;
+  --jt-shadow-soft: 0 8px 18px rgba(20, 99, 45, 0.06);
+  --jt-shadow-deck: 0 16px 40px rgba(14, 79, 36, 0.16);
+}
+
+/* Sign-in and recovery follow dark mode. */
+[data-theme='dark'] {
+  --auth-surface: #17271d;
+  --auth-input: #0f1c15;
+  --auth-ink: #f0f7f2;
+  --auth-muted: #b7cbbd;
+  --auth-border: #4d6b58;
+  --auth-accent: #62c4bb;
+  --auth-accent-hover: #8bc65e;
+  --auth-accent-tint: #1f3b2c;
+  --auth-on-accent-tint: #d7f2ea;
+  --auth-on-accent: #082b20;
+  --auth-danger: #fca5a5;
+  --auth-danger-tint: rgba(239, 68, 68, 0.16);
+  --calendar-weekend-ink: #fecaca;
+}

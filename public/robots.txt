@@ -1,0 +1,36 @@
+User-agent: *
+Allow: /
+
+# Signed-in and admin areas from the app router.
+Disallow: /account
+Disallow: /admin
+Disallow: /book
+Disallow: /calendar
+Disallow: /council
+Disallow: /coys
+Disallow: /cp
+Disallow: /directory
+Disallow: /focal
+Disallow: /groups
+Disallow: /gys
+Disallow: /help
+Disallow: /intelligence
+Disallow: /landingV2
+Disallow: /library
+Disallow: /mail
+Disallow: /membership
+Disallow: /ngo
+Disallow: /onboarding
+Disallow: /opportunities
+Disallow: /platform
+Disallow: /profile
+Disallow: /recognition
+Disallow: /resources
+Disallow: /search
+Disallow: /staff
+Disallow: /submissions
+Disallow: /team
+Disallow: /work
+Disallow: /workspace
+
+Sitemap: https://youngohub.org/sitemap.xml

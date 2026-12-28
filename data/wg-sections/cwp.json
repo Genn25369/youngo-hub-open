@@ -1,0 +1,29 @@
+{
+  "slug": "cwp",
+  "name": "Chemicals, Waste & Pollution (CWP)",
+  "monogram": "CWP",
+  "focusLine": "A space for young people working on chemicals, waste, pollution, climate action, environmental protection and sustainability.",
+  "tags": ["Chemicals", "Waste", "Pollution"],
+  "logo": "/wg/cwp/logo-512.webp",
+  "logoAlt": "YOUNGO Chemicals, Waste & Pollution Working Group logo",
+  "join": {
+    "label": "CWP Membership Form",
+    "url": "https://forms.gle/Example0000000012",
+    "intro": "CWP welcomes young people interested in contributing, collaborating, and taking meaningful action.",
+    "member": "Fill out the CWP Membership Form.",
+    "nonMember": "Complete the YOUNGO Membership Form first, then fill out the CWP Membership Form.",
+    "prerequisite": {
+      "label": "YOUNGO Membership Form",
+      "href": "/join"
+    }
+  },
+  "resources": [],
+  "onboarding": {
+    "presentation": [
+      "Chemicals, Waste & Pollution (CWP) is a YOUNGO working group: a space for young people working on chemicals, waste, pollution, climate action, environmental protection and sustainability.",
+      "Already a YOUNGO member? Fill out the CWP Membership Form. Not yet a member? Complete the YOUNGO Membership Form first, then the CWP Membership Form.",
+      "CWP Contact Points are not listed on the Hub yet. They will appear on the group page once their accounts are linked."
+    ],
+    "rules": []
+  }
+}

@@ -1,0 +1,480 @@
+/* Contact Point sessions: the CP sessions card, the new-session form and the
+   staff review queue. Mobile first; rows stack under 640px (see surfaces.css). */
+.cpSessions {
+  display: grid;
+  gap: 12px;
+}
+
+.cpSessions > .meta {
+  margin: 0;
+}
+
+.cpSessionRow {
+  align-items: flex-start;
+}
+
+.cpSessionThumb {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border-radius: var(--radius-control);
+  object-fit: cover;
+  background: var(--bg-raised);
+}
+
+.cpSessionChips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 6px;
+}
+
+.cpSessionPast summary {
+  cursor: pointer;
+  padding: 6px 2px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.cpSessionFocus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cpSessionLink a {
+  overflow-wrap: anywhere;
+}
+
+.cpSessionForm {
+  gap: 14px;
+}
+
+.cpSessionWhen {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 420px) {
+  .cpSessionWhen {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+.cpSessionPreview {
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+}
+
+.cpSessionPreview p {
+  margin: 0;
+}
+
+.cpSessionPreview dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.cpSessionPreview dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+
+.cpSessionPreview dt {
+  font-size: var(--text-caption);
+  color: var(--text-2);
+}
+
+.cpSessionPreview dd {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.cpSessionHint {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.cpSessionUpload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.cpSessionUpload:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cpSessionUpload input[type='file'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cpSessionPoster {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.cpSessionPoster img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+}
+
+.cpSessionFoot {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.cpSessions .mcSectionHead {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cpSessionRow .mcQueueCopy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cpSessionRow .mcQueueActions {
+  flex-wrap: wrap;
+}
+
+.cpSessionRow .mcQueueActions .btn {
+  white-space: nowrap;
+}
+
+.cpSessions > * {
+  min-width: 0;
+}
+
+.cpSessionRow .mcQueueMeta {
+  font-size: var(--text-caption);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Template layout shared by the event page, group news and the preview. */
+.sessionHook {
+  max-width: 70ch;
+  margin: 0 0 var(--space-3);
+  font-size: 1.15em;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.sessionAgenda {
+  max-width: 70ch;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+}
+
+.sessionAgendaTitle {
+  margin: 0 0 var(--space-2);
+  font-size: 1em;
+}
+
+.sessionAgenda ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sessionAgenda li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  line-height: 1.45;
+}
+
+.sessionEmoji {
+  flex: 0 0 1.6em;
+  text-align: center;
+}
+
+.sessionWhen {
+  max-width: 70ch;
+  margin: 0 0 var(--space-3);
+  font-weight: 650;
+}
+
+.sessionSignoff {
+  max-width: 70ch;
+  margin: var(--space-2) 0 0;
+  font-weight: 650;
+  color: var(--text-2);
+}
+
+.homeUpdateHook {
+  margin: 4px 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* New-session form with template fields and live preview. */
+.cpSessionForm ::placeholder {
+  color: var(--text-3);
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.cpPanelTabs,
+.cpSeg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--bg-raised);
+}
+
+.cpPanelTabs {
+  display: flex;
+  margin: 0 var(--space-4) var(--space-3);
+}
+
+.cpPanelTabs button {
+  flex: 1;
+}
+
+.cpPanelTabs button,
+.cpSeg button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cpPanelTabs button[aria-pressed='true'],
+.cpSeg button[aria-pressed='true'] {
+  background: var(--bg-card);
+  color: var(--text-1);
+  font-weight: 650;
+  box-shadow: var(--shadow-card);
+}
+
+.cpSessionLayout {
+  display: block;
+}
+
+.cpSessionLayout[data-tab='edit'] .cpPreviewPane,
+.cpSessionLayout[data-tab='preview'] .cpFormPane {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .routePeek.cpSessionPanel {
+    width: min(1180px, calc(100% - 48px));
+  }
+
+  .cpPanelTabs {
+    display: none;
+  }
+
+  .cpSessionLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .cpSessionLayout[data-tab] .cpPreviewPane,
+  .cpSessionLayout[data-tab] .cpFormPane {
+    display: block;
+  }
+
+  .cpPreviewPane {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.cpAgenda {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cpAgenda legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.cpAgendaRow {
+  display: grid;
+  grid-template-columns: 56px 36px minmax(0, 1fr) 36px;
+  gap: 6px;
+  align-items: center;
+}
+
+.cpAgendaEmoji {
+  text-align: center;
+  padding-inline: 4px;
+}
+
+.cpEmoji {
+  position: relative;
+}
+
+.cpEmoji summary {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+  cursor: pointer;
+  list-style: none;
+}
+
+.cpEmojiGrid {
+  position: absolute;
+  z-index: 5;
+  top: 40px;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 36px);
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-popover);
+  box-shadow: var(--shadow-popover);
+}
+
+.cpEmojiGrid button {
+  height: 36px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.cpEmojiGrid button:hover,
+.cpEmojiGrid button:focus-visible {
+  background: var(--bg-raised);
+}
+
+.cpSplit {
+  padding: 10px 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-control);
+}
+
+.cpSplit summary {
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.cpSplit .stack {
+  margin-top: 10px;
+}
+
+.cpSplitNote {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.cpPreview {
+  display: grid;
+  gap: 10px;
+}
+
+.cpPreviewBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.cpPreviewFrame {
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--bg-page);
+}
+
+.cpPreviewFrame--mobile {
+  width: min(100%, 375px);
+}
+
+.cpPreviewFrame--desktop {
+  width: 100%;
+}
+
+.cpPreviewPage {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.cpPreviewTitle {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.cpPreviewPoster {
+  display: block;
+  width: min(100%, 320px);
+  border-radius: var(--radius-card);
+}
+
+.cpPreviewFacts {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.cpPreviewFacts p {
+  margin: 0;
+}
+
+.cpPreviewEmail {
+  display: block;
+  width: 100%;
+  height: min(720px, 70vh);
+  border: 0;
+  background: white;
+}
+
+.cpPreviewFrame--desktop .cpPreviewEmail {
+  width: 600px;
+  max-width: 100%;
+  margin-inline: auto;
+}

@@ -1,0 +1,35 @@
+/* Component styles — colours come from tokens.css variables only.
+   This file is an index: the import order below is the cascade order, so
+   later sheets may override earlier ones. Keep it stable when adding parts. */
+@import './parts/shell.css';
+@import './parts/cards.css';
+@import './parts/layout.css';
+@import './parts/calendar.css';
+@import './parts/pages.css';
+@import './parts/overlays.css';
+@import './parts/gates.css';
+@import './parts/site.css';
+@import './parts/platform-landing.css';
+@import './parts/platform-landing-v2.css';
+@import './parts/search.css';
+@import './parts/surfaces.css';
+/* Member shell and shared components follow the login's visual language. */
+@import './parts/hub-polish.css';
+@import './parts/home-agenda.css';
+@import './parts/collective-briefing.css';
+@import './parts/energy-workspace.css';
+@import './parts/adaptation-workspace.css';
+@import './parts/youngo2027.css';
+@import './parts/working-groups.css';
+@import './parts/feedback.css';
+@import './parts/cp-sessions.css';
+@import './parts/content-studio.css';
+@import './parts/link-cues.css';
+@import './parts/member-work.css';
+@import './parts/action-points.css';
+@import './parts/policies.css';
+/* Motion comes last so every overlay follows one spatial grammar. */
+@import './parts/motion.css';
+/* Last: corrects touch-target sizes in the sheets above. */
+@import './parts/touch.css';
+@import './parts/negotiation-briefing.css';

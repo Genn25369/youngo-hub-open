@@ -1,0 +1,129 @@
+{
+  "slug": "coy",
+  "name": "Conference of Youth",
+  "monogram": "CY",
+  "focusLine": "YOUNGO’s flagship annual gathering of children and youth before each COP, with its Local and Regional editions.",
+  "tags": [
+    "COY",
+    "LCOY",
+    "RCOY"
+  ],
+  "groupUrl": "https://climatecoy.com/",
+  "resources": [
+    {
+      "label": "Conference of Youth site",
+      "description": "Official site for COY, LCOY, RCOY and the Global Youth Statement (climatecoy.com).",
+      "url": "https://climatecoy.com/"
+    },
+    {
+      "label": "UNFCCC — Conference of Youth",
+      "description": "Official COY background and updates (COY21 Antalya ahead of COP31). LCOY/RCOY/COY are YOUNGO-endorsed, not UNFCCC-affiliated conferences.",
+      "url": "https://unfccc.int/topics/education-and-youth/youngo/coy"
+    },
+    {
+      "label": "LCOY Linktree",
+      "description": "LCOY programme links, organizers sheet, and socials. 2026 LCOY liaisons Dr. Example Person 13 and Example Person 14.",
+      "url": "https://linktr.ee/youngolcoys"
+    },
+    {
+      "label": "Instagram — @youngolcoys",
+      "description": "LCOY working-group updates.",
+      "url": "https://www.instagram.com/youngolcoys/"
+    },
+    {
+      "label": "LinkedIn — Local Conferences of Youth",
+      "description": "LCOY company page (youngolcoys).",
+      "url": "https://www.linkedin.com/company/youngolcoys/"
+    },
+    {
+      "label": "LinkedIn — YOUNGO COY",
+      "description": "COY21 Antalya (5–7 November 2026) updates. Page slug coy19baku.",
+      "url": "https://www.linkedin.com/company/coy19baku"
+    },
+    {
+      "label": "Instagram — @youngo.unfccc",
+      "description": "YOUNGO on Instagram (linked from climatecoy.com).",
+      "url": "https://www.instagram.com/youngo.unfccc/"
+    },
+    {
+      "label": "X — @YOUNGO_UNFCCC",
+      "description": "YOUNGO on X (linked from climatecoy.com).",
+      "url": "https://x.com/YOUNGO_UNFCCC"
+    },
+    {
+      "label": "YouTube — YOUNGO",
+      "description": "YOUNGO on YouTube (linked from climatecoy.com).",
+      "url": "https://www.youtube.com/@youngo.unfccc"
+    },
+    {
+      "label": "LCOY website",
+      "description": "Local Conferences of Youth overview, how-to, and WG pages.",
+      "url": "https://lcoywg.wixsite.com/home"
+    },
+    {
+      "label": "LCOY Working Group",
+      "description": "How the LCOY WG supports organizers (applications, conference support, comms, outputs).",
+      "url": "https://lcoywg.wixsite.com/home/working-group"
+    },
+    {
+      "label": "Approved LCOY organizers sheet",
+      "description": "Organizers list linked from LCOY Linktree and Hub fixtures. Do not copy personal emails from the sheet.",
+      "url": "https://docs.google.com/spreadsheets/d/Example0000000000000000000000000000000000027/edit?gid=0#gid=0"
+    },
+    {
+      "label": "Approved 2026 RCOY organizers sheet",
+      "description": "2026 regional hosts: Africa, North America & Caribbean, APAC, Europe, LATAM, MENA, Oceania.",
+      "url": "https://docs.google.com/spreadsheets/d/Example0000000000000000000000000000000000028/edit?gid=1780124112#gid=1780124112"
+    },
+    {
+      "label": "Local Youth Statements 2024",
+      "description": "Drive folder of 2024 local youth statements, linked from LCOY Linktree.",
+      "url": "https://drive.google.com/drive/folders/Example00000000000000000000000029?usp=sharing"
+    },
+    {
+      "label": "Regional Youth Statements 2024",
+      "description": "Drive folder of 2024 regional youth statements, linked from LCOY Linktree.",
+      "url": "https://drive.google.com/drive/folders/Example00000000000000000000000030?usp=sharing"
+    },
+    {
+      "label": "YOUNGO WG & OT contacts (Notion)",
+      "description": "Canonical Working Groups and Operational Teams roster (replaces the old Google Sheet).",
+      "url": "https://example.notion.site/YOUNGO-Working-Groups-and-Operational-Teams-00000000000000000000000000000001"
+    },
+    {
+      "label": "Constituency Linktree",
+      "description": "Central YOUNGO entry points including membership and WG/OT roster.",
+      "url": "https://linktr.ee/YOUNGO.UNFCCC"
+    },
+    {
+      "label": "Capacity Building series signup",
+      "description": "Public signup for YOUNGO Capacity Building sessions (from constituency Linktree).",
+      "url": "https://forms.gle/Example0000000010"
+    }
+  ],
+  "onboarding": {
+    "presentation": [
+      "This Hub group covers the Conference of Youth (COY), YOUNGO’s flagship annual gathering of children and youth before each COP, together with its Local (LCOY) and Regional (RCOY) editions.",
+      "COY21 — Climate on Every Coast — took place 5–7 November 2026 in Antalya, Türkiye, ahead of COP31, co-organised by YOUNGO with a Turkish and Australian youth co-host coalition. The archive is climatecoy.com/history/coy21. The next UNFCCC session is SB66 in Bonn, 7–17 June 2027.",
+      "COY is held in the COP host city in the week before the COP, usually over three days: capacity building, skill-building workshops, Global Youth Statement work, COP preparation and cultural exchange.",
+      "Questions about COY go to the COY liaisons at contact-1@example.org. 2026 LCOY liaisons are Dr. Example Person 13 (India) and Example Person 14 (Indonesia); use the LCOY WG inbox in the directory for LCOY coordination. Do not publish personal mobiles from external pages."
+    ],
+    "rules": [
+      "LCOYs and RCOYs are YOUNGO-endorsed, youth-led conferences — not UNFCCC events. Use YOUNGO endorsement language only when a conference is actually approved.",
+      "Do not promise badges, travel, or COY/COP attendance. Volunteer and delegate calls do not guarantee a seat. Knowledge-partner selection does not fund travel unless explicitly stated.",
+      "Do not republish COY20 Belém headline statistics as confirmed COY21 Antalya capacity. climatecoy.com says those figures are last year’s edition.",
+      "Follow the YOUNGO Code of Conduct and Safeguarding policies in all conference and WG spaces. COY21 set out to carry forward the child-engagement and Indigenous-involvement teams created at COY20.",
+      "Do not share private channel links or personal contact details outside YOUNGO membership without liaison approval. Prefer climatecoy.com and Hub directory public inboxes.",
+      "Credit collective work; do not speak for the whole LCOY/RCOY/COY process unless mandated.",
+      "Urgent COY notices belong on Hub device alerts, not only WhatsApp or email."
+    ]
+  },
+  "directory": {
+    "roleTitle": "Conference of Youth / LCOY WG",
+    "description": "COY liaisons (climatecoy.com): contact-1@example.org. 2026 LCOY liaisons Dr. Example Person 13 (India) and Example Person 14 (Indonesia). Instagram @youngolcoys · linktr.ee/youngolcoys · climatecoy.com. RCOY 2026 liaisons TBC.",
+    "publicEmail": "contact-65@example.org"
+  },
+  "logo": "/wg/coy/logo-512.webp",
+  "logoAlt": "Conferences of Children and Youth (COY) logo",
+  "cadenceNote": "COY21 · Climate on Every Coast · 5–7 November 2026 · Antalya, Türkiye"
+}

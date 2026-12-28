@@ -1,0 +1,157 @@
+.adaptationHero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--space-6);
+  margin-block: var(--space-6);
+  align-items: stretch;
+}
+.adaptationHero h1 {
+  margin-block: var(--space-3);
+}
+.adaptationHero p {
+  max-width: 60ch;
+}
+.adaptationEyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.adaptationLead {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.adaptationActions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-block: var(--space-5);
+}
+.adaptationField {
+  background: var(--info-tint);
+  color: var(--info);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-bottom: 6px solid var(--info);
+}
+.adaptationField strong {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.25;
+}
+.adaptationField p {
+  margin: 0;
+}
+.adaptationTracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-block: 1px solid var(--border);
+}
+.adaptationTrack {
+  padding: var(--space-5);
+  min-width: 0;
+}
+.adaptationTrack + .adaptationTrack {
+  border-left: 1px solid var(--border);
+}
+.adaptationTrack h3 {
+  font-size: 1.4rem;
+}
+.adaptationTrack summary {
+  cursor: pointer;
+  color: var(--accent);
+  padding-block: var(--space-3);
+  font-weight: 600;
+}
+.adaptationTask {
+  border-left: 3px solid var(--accent);
+  padding-left: var(--space-3);
+}
+.adaptationReading {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  background: var(--bg-raised);
+  margin-block: var(--space-5);
+  border-radius: var(--radius-card);
+}
+.adaptationReading a {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+.adaptationCaveat {
+  max-width: 90ch;
+}
+@media (max-width: 700px) {
+  .adaptationHero,
+  .adaptationTracks,
+  .adaptationReading {
+    grid-template-columns: 1fr;
+  }
+  .adaptationTrack + .adaptationTrack {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .adaptationHero {
+    gap: var(--space-4);
+  }
+  .adaptationField {
+    gap: var(--space-3);
+  }
+}
+.jtDeck[data-course='adaptation-introduction-v1'] .jtStage {
+  aspect-ratio: auto;
+}
+.jtDeck[data-course='adaptation-introduction-v1'] .jtFace {
+  height: auto;
+  min-height: 360px;
+  padding-bottom: 48px;
+}
+@container (max-width: 600px) {
+  .jtDeck[data-course='adaptation-introduction-v1'] .jtFace {
+    min-height: 280px;
+    padding: 20px 16px 48px;
+  }
+  .jtDeck[data-course='adaptation-introduction-v1'] .jtPoints--cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jtDeck[data-course='adaptation-introduction-v1'] .jtPoints {
+    gap: var(--space-3);
+  }
+  .jtDeck[data-course='adaptation-introduction-v1'] .jtPoints li {
+    padding: var(--space-3);
+    gap: var(--space-2);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jtDeck[data-course='adaptation-introduction-v1'] .jtPoints span {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+@container detail-page (max-width: 720px) {
+  .adaptationHero,
+  .adaptationTracks,
+  .adaptationReading {
+    grid-template-columns: 1fr;
+  }
+  .adaptationTrack + .adaptationTrack {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .adaptationHero {
+    gap: var(--space-4);
+  }
+  .adaptationField {
+    gap: var(--space-3);
+  }
+}

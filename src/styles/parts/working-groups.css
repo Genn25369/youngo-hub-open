@@ -1,0 +1,1534 @@
+/* Working groups page: one compact tools bar, then sections of equal cards. */
+.wgTools {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--bg-raised);
+}
+
+.wgTools .searchInputWrap {
+  min-width: 0;
+}
+
+/* A section title with the control that orders its list. */
+.wgSectionBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.wgSectionBar .wgSectionHead {
+  margin: 0;
+}
+
+.wgSort .input {
+  width: auto;
+  min-height: 44px;
+  font-size: var(--text-sm);
+}
+
+.wgTopicRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.wgTopicRow .pill {
+  flex: 0 0 auto;
+}
+
+.wgSection {
+  margin-top: var(--space-6);
+}
+
+.wgSection:first-of-type {
+  margin-top: 0;
+}
+
+.wgSectionHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-1);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.wgSectionHead > svg {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.wgSectionCount {
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: var(--radius-chip);
+  background: var(--accent-tint);
+  color: var(--text-1);
+  font-size: var(--text-caption);
+  font-weight: 600;
+}
+
+.wgSectionLead {
+  margin: calc(var(--space-1) * -1) 0 var(--space-3);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.wgYours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wgYoursLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-control);
+  background: var(--bg-card);
+  color: var(--text-1);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wgYoursLink svg {
+  color: var(--accent);
+}
+
+.wgYoursLink:hover {
+  border-color: var(--accent);
+}
+
+.wgGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.wgCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 132px;
+  padding: var(--space-4);
+  transition:
+    border-color var(--motion-fast) var(--motion-ease),
+    background var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease);
+}
+
+.wgCard:not(.wgCardTeam):hover {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+  background: var(--bg-raised);
+  box-shadow: var(--hub-shadow-hover);
+}
+
+.wgCard:has(.wgCardLink:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.wgCard[data-mine] {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+.wgCardLink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.wgCardLink:focus-visible {
+  outline: none;
+}
+
+.wgCardHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.wgCardHead h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--text-1);
+  font-size: 16px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.wgCardMark {
+  display: inline-grid;
+  flex: 0 0 36px;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.wgCardMark .groupLogo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.wgCardGo {
+  flex: 0 0 auto;
+  color: var(--text-3);
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+.wgCard:hover .wgCardGo {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+.wgCardFocus {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.wgCardTeam .wgCardFocus {
+  -webkit-line-clamp: 4;
+}
+
+.wgCardMeta,
+.wgCardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.wgCardMeta {
+  padding-top: var(--space-1);
+}
+
+/* Sits above the card-wide link, so it opens the form, not the group. */
+.wgCardJoin {
+  position: relative;
+  z-index: 2;
+}
+
+.wgCardContact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.wgCardContact svg {
+  flex: 0 0 auto;
+  color: var(--text-3);
+}
+
+.wgCardActions {
+  position: relative;
+  z-index: 2;
+  padding-top: var(--space-1);
+}
+
+@media (max-width: 620px) {
+  .wgTools {
+    margin-inline: calc(var(--space-1) * 0);
+    padding: var(--space-2);
+  }
+
+  .wgGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .wgCard {
+    min-height: 0;
+    padding: var(--space-3);
+  }
+
+  /* One column: each public card takes only the height it needs. */
+  .siteSection .cardGrid:has(> .siteWgCard) {
+    grid-auto-rows: auto;
+  }
+
+  /* One scrolling row with a soft fade that tells you there is more. */
+  .wgTopicRow {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--space-2) * -1);
+    padding: 0 var(--space-2) 2px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      var(--text-1) calc(100% - 36px),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      var(--text-1) calc(100% - 36px),
+      transparent
+    );
+  }
+
+  .wgTopicRow[data-at-end='true'] {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .wgTopicRow::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.siteSection > .meta + .wgGrid {
+  margin-top: var(--space-3);
+}
+
+/* ── Your groups launchpad & directory card details ─────── */
+.wgYoursGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.wgYoursCard {
+  min-height: 148px;
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent-tint) 18%, var(--bg-card));
+}
+
+.wgYoursTitleWrap,
+.wgCardTitleWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.wgYoursTopic,
+.wgCardTopic {
+  margin: 2px 0 0;
+  color: var(--text-3);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.wgYoursFocus {
+  -webkit-line-clamp: 2;
+}
+
+.wgYoursFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+.wgYoursWorkspace {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.wgCardDetails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.wgCardDetail {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--text-3);
+  font-size: var(--text-caption);
+  line-height: 1.4;
+}
+
+.wgCardDetail svg {
+  flex: 0 0 auto;
+}
+
+.wgCardActivity {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.wgCardActivity svg {
+  color: var(--accent);
+}
+
+.siteWgActivity {
+  margin: 2px 0 var(--space-1);
+  color: var(--text-2);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.wgCardDetailNum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Dedicated Working Group Space (/groups/:slug, /workspace/:slug) ── */
+.wgDetailPage,
+.workspacePage {
+  width: 100%;
+  max-width: var(--detail-max);
+}
+
+.wgSpaceBar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.wgSpaceTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.wgSpaceTop > .backLink {
+  margin-bottom: 0;
+}
+
+.wgSpaceActions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.wgPinBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-control);
+  background: var(--hub-surface);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-fast) var(--motion-ease),
+    background var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+.wgPinBtn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--text-1);
+}
+
+.wgPinBtn[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+}
+
+.wgPinBtn[aria-pressed='true'] svg {
+  color: var(--accent);
+}
+
+.wgPinBtn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.wgSwitcher {
+  position: relative;
+}
+
+.wgSwitcherTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  max-width: min(100%, 320px);
+  padding: 6px 12px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-control);
+  background: var(--hub-surface);
+  color: var(--text-1);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-fast) var(--motion-ease),
+    background var(--motion-fast) var(--motion-ease);
+}
+
+.wgSwitcherTrigger:hover {
+  border-color: var(--accent);
+  background: var(--bg-raised);
+}
+
+.wgSwitcherTriggerIcon {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.wgSwitcherTriggerLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wgSwitcherChevron {
+  flex: 0 0 auto;
+  color: var(--text-3);
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.wgSwitcherChevron[data-open] {
+  transform: rotate(180deg);
+}
+
+.wgSwitcherPanel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 40;
+  width: min(340px, 92vw);
+  max-height: min(460px, 70dvh);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  background: var(--bg-popover);
+  box-shadow: var(--shadow-popover);
+  overflow: hidden;
+  animation: hubPopoverIn var(--motion-standard) var(--motion-ease-out) both;
+}
+
+.wgSwitcherSearch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-3);
+}
+
+.wgSwitcherInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.wgSwitcherInput::placeholder {
+  color: var(--text-3);
+}
+
+.wgSwitcherList {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-2);
+}
+
+.wgSwitcherGroup + .wgSwitcherGroup {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.wgSwitcherGroupLabel {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 var(--space-1);
+  padding: 2px 8px;
+  color: var(--text-3);
+  font-size: var(--text-caption);
+  font-weight: 600;
+}
+
+.wgSwitcherGroupLabel svg {
+  color: var(--accent);
+}
+
+.wgSwitcherOption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-1);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--motion-fast) var(--motion-ease);
+}
+
+.wgSwitcherOption:hover,
+.wgSwitcherOption[data-active] {
+  background: var(--bg-raised);
+}
+
+.wgSwitcherOption[data-active] {
+  outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: -2px;
+}
+
+.wgSwitcherOption[data-current] {
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+}
+
+.wgSwitcherOptionIcon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-chip);
+  background: var(--bg-raised);
+  color: var(--accent);
+}
+
+.wgSwitcherOption[data-current] .wgSwitcherOptionIcon {
+  background: var(--hub-surface);
+}
+
+.wgSwitcherOptionCopy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.wgSwitcherOptionName {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wgSwitcherOptionMeta {
+  color: var(--text-3);
+  font-size: var(--text-caption);
+  line-height: 1.3;
+}
+
+.wgSwitcherOption[data-current] .wgSwitcherOptionMeta {
+  color: var(--on-accent-tint);
+}
+
+.wgSwitcherCheck {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.wgSwitcherEmpty {
+  margin: 0;
+  padding: var(--space-4) var(--space-3);
+  color: var(--text-3);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.wgSwitcherFoot {
+  padding: var(--space-2);
+  border-top: 1px solid var(--border);
+  background: var(--bg-raised);
+}
+
+.wgSwitcherAllLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: var(--radius-control);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.wgSwitcherAllLink:hover {
+  background: var(--hub-surface);
+  color: var(--accent);
+}
+
+.wgSpaceTabsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 901px) {
+  .wgSpaceTabsRow {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    margin-inline: calc(var(--space-2) * -1);
+    padding: var(--space-2);
+    border-radius: var(--radius-control);
+    background: color-mix(in srgb, var(--bg-page) 92%, transparent);
+    backdrop-filter: blur(10px);
+  }
+}
+
+.wgSpaceTabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+}
+
+.wgSpaceTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius-chip);
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+.wgSpaceTab:hover {
+  color: var(--text-1);
+}
+
+.wgSpaceTab[aria-current='page'] {
+  background: var(--hub-surface);
+  color: var(--text-1);
+  box-shadow: var(--shadow-card);
+}
+
+.wgSpaceTab[aria-current='page'] svg {
+  color: var(--accent);
+}
+
+.wgSpaceTabState {
+  color: var(--accent);
+  font-size: var(--text-caption);
+  font-weight: 600;
+}
+
+.wgSpaceAnchors {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.wgSpaceAnchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: var(--radius-chip);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition:
+    background var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+.wgSpaceAnchor:hover {
+  background: var(--bg-raised);
+  color: var(--text-1);
+}
+
+.wgSpaceAnchor[data-active] {
+  background: var(--accent-tint);
+  color: var(--on-accent-tint);
+  font-weight: 600;
+}
+
+.wgSpaceAnchor[data-active] .wgSpaceAnchorCount {
+  color: var(--on-accent-tint);
+}
+
+.wgSpaceAnchorCount {
+  color: var(--text-3);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.wgAnchorSection {
+  scroll-margin-top: 72px;
+}
+
+.siteWgTools {
+  margin-top: var(--space-5);
+}
+
+.wgDetailMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+.wgDetailMetaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.wgDetailMetaItem svg {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.wgDetailMetaNum {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .wgSpaceAnchors {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .wgSpaceAnchors::-webkit-scrollbar {
+    display: none;
+  }
+
+  .wgSpaceAnchor {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .wgYoursGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .wgYoursCard {
+    min-height: 0;
+  }
+
+  .wgSpaceTabs {
+    width: 100%;
+  }
+
+  .wgSpaceTab {
+    flex: 1;
+    justify-content: center;
+    padding-inline: var(--space-2);
+    white-space: nowrap;
+  }
+
+  .wgSpaceTabState {
+    display: none;
+  }
+
+  .wgSwitcherPanel {
+    right: 0;
+    left: auto;
+    max-width: calc(100vw - 32px);
+  }
+}
+
+/* Working-group Contact Points: first block on the group page. */
+.wgContactCard {
+  display: grid;
+  gap: var(--space-4);
+  border-left: 4px solid var(--accent);
+}
+
+.wgContactHead {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.wgContactHead .iconTile {
+  flex: none;
+}
+
+.wgContactTitle {
+  font-size: 18px;
+  margin: 0 0 2px;
+}
+
+.wgContactList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-3);
+}
+
+.wgContactPerson {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.wgContactPersonText {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wgContactName {
+  overflow-wrap: anywhere;
+}
+
+.wgContactRoleLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.wgContactRole.is-lead {
+  font-weight: 600;
+}
+
+.wgContactNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.wgContactActions {
+  flex-wrap: wrap;
+  margin-top: 0;
+}
+
+.wgContactActions .btn {
+  min-height: 44px;
+}
+
+.wgContactForm {
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-4);
+}
+
+.wgContactFormTitle {
+  font-size: 16px;
+  margin: 0;
+}
+
+.wgContactKinds {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.wgContactKinds legend {
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.wgContactKind {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.wgContactKind input {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.wgContactKind > span {
+  display: grid;
+  gap: 2px;
+}
+
+.wgContactForm textarea.input {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.wgContactFormActions {
+  flex-wrap: wrap;
+}
+
+.wgContactSent:empty,
+.wgContactError:empty {
+  display: none;
+}
+
+.wgContactSent:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wgContactHistory summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.wgContactHistoryList,
+.cpContactList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.wgContactHistoryHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.wgContactReply {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--border);
+}
+
+.cpContactItem {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.cpContactBody {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.adminContactItem {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.adminContactProtected {
+  font-weight: 600;
+}
+
+.groupsCatalogue {
+  container-type: inline-size;
+}
+.groupsCatalogue .wgTools {
+  margin-bottom: var(--space-3);
+}
+.wgTopicRow .pill,
+.groupArchive summary,
+.wgYoursWorkspace {
+  min-height: 44px;
+  font-size: var(--text-sm);
+}
+.groupArchive summary {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  background: var(--bg-card);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+.wgTopicRow .pill[data-filter-state='neutral'] .pillStateIcon {
+  display: none;
+}
+@media (min-width: 901px) {
+  .groupsCatalogue .wgTopicRow {
+    gap: 6px;
+  }
+  .groupsCatalogue .wgTopicRow .pill {
+    min-height: 36px;
+    padding-inline: 10px;
+    font-size: var(--text-caption);
+  }
+}
+.groupsCatalogue .wgSection {
+  margin-top: var(--space-3);
+}
+.groupsCatalogue .wgSectionHead {
+  font-size: var(--text-title-sm);
+  margin: 0 0 var(--space-2);
+}
+.groupsCatalogue .wgGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.groupsCatalogue .wgCardHead h3 {
+  font-size: var(--text-title-sm);
+  overflow-wrap: anywhere;
+}
+.groupsCatalogue .wgCardFocus {
+  font-size: var(--text-sm);
+  display: block;
+  overflow: visible;
+}
+.groupsCatalogue .wgCardDetails {
+  margin-top: auto;
+}
+.groupsCatalogue .wgCardDetail {
+  overflow-wrap: anywhere;
+}
+.groupsCatalogue .wgYoursGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+}
+.groupsCatalogue .wgYoursCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: 0;
+  padding: var(--space-3);
+}
+.groupsCatalogue .wgYoursFoot {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.groupsCatalogue .wgYoursFoot .wgCardDetail {
+  flex: 1;
+}
+@container (max-width:56rem) {
+  .groupsCatalogue .wgGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* On a phone each group is one short row: what it is and what is next. */
+@container (max-width:41rem) {
+  .groupsCatalogue .wgGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .groupsCatalogue .wgCard:not(.wgCardTeam) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 var(--space-2);
+    min-height: 60px;
+    padding: var(--space-2) var(--space-3);
+  }
+  .groupsCatalogue .wgCard:not(.wgCardTeam) .wgCardHead h3 {
+    font-size: var(--text-body);
+  }
+  .groupsCatalogue .wgCard:not(.wgCardTeam) .wgCardFocus,
+  .groupsCatalogue .wgCardMeta .chip,
+  .groupsCatalogue .wgYoursCard :is(.wgCardGo, .wgYoursTopic),
+  .groupsCatalogue
+    .wgCard:has(:is(.wgCardActivity, .wgCardDeadline))
+    .wgCardTopic,
+  .groupsCatalogue .wgCardDetails > :not(.wgCardActivity, .wgCardDeadline),
+  .groupsCatalogue .wgCardDetails:has(.wgCardDeadline) .wgCardActivity {
+    display: none;
+  }
+  .groupsCatalogue .wgCardMeta {
+    grid-area: 1 / 2 / span 2;
+    margin: 0;
+    padding: 0;
+  }
+  .groupsCatalogue .wgCard:not(.wgCardTeam) .wgCardHead {
+    grid-area: 1 / 1;
+  }
+  .groupsCatalogue .wgCardDetails {
+    grid-area: 2 / 1;
+    margin: 0;
+    padding-left: calc(36px + var(--space-3));
+  }
+  .groupsCatalogue .wgYoursFoot {
+    display: contents;
+  }
+  .groupsCatalogue .wgYoursFoot .wgCardDetail {
+    grid-area: 2 / 1;
+    padding-left: calc(36px + var(--space-3));
+  }
+  .groupsCatalogue .wgYoursWorkspace {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+
+/* Under the group's name: the one thing to do next. */
+.wgNextStep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.wgNextStep[data-done] {
+  border-color: var(--border-card);
+}
+.wgNextStepCopy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.wgNextStepCopy h2 {
+  font-size: var(--text-title-sm);
+}
+.wgNextStepActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.wgNextStepActions .btn {
+  min-height: 44px;
+}
+.wgQuietNote {
+  max-width: 62ch;
+}
+.wgSwitcherShort {
+  display: none;
+}
+@media (max-width: 620px) {
+  /* One short row above the name: back, pin, switch. */
+  .wgSpaceTop {
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+  }
+  .wgSpaceTop > .backLink {
+    min-width: 44px;
+  }
+  .wgSpaceTop > .backLink span,
+  .wgPinLabel {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .wgPinBtn {
+    justify-content: center;
+    min-width: 44px;
+  }
+  .wgSwitcherTriggerLabel {
+    display: none;
+  }
+  .wgSwitcherShort {
+    display: inline;
+  }
+  .wgNextStep {
+    padding: var(--space-3);
+  }
+  .wgNextStepCopy {
+    flex-basis: 100%;
+  }
+  .wgNextStepActions,
+  .wgNextStepActions .btn {
+    width: 100%;
+  }
+}
+
+/* Keep current activity beside access controls on wide group pages. */
+.wgJump {
+  display: none;
+}
+.wgDetailPage .wgSpaceBar {
+  padding: 0;
+  border: 0;
+  margin-bottom: var(--space-3);
+}
+.wgDetailPage .wgSpaceTabsRow {
+  margin-bottom: var(--space-2);
+  gap: var(--space-2);
+}
+.wgDetailPage
+  :is(.wgSpaceTab, .wgSpaceAnchor, .wgPinBtn, .wgSwitcherTrigger, .backLink) {
+  min-height: 44px;
+}
+.wgDetailPage .wgDetailMeta {
+  margin-block: var(--space-2);
+}
+.groupDashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(310px, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  margin-top: var(--space-3);
+}
+.groupSide,
+.groupMain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.groupSide {
+  grid-column: 2;
+  grid-row: 1;
+}
+.groupMain {
+  grid-column: 1;
+  grid-row: 1;
+}
+.groupDashboard .wgAnchorSection:empty {
+  display: none;
+}
+.groupDashboard
+  :is(.section, .wgContactCard, .groupOverview, .wgAnchorSection) {
+  margin: 0;
+  min-width: 0;
+}
+.groupSide .wgContactNotice svg {
+  flex-shrink: 0;
+}
+.groupDashboard .groupPeopleGrid,
+.groupDashboard .groupActivityGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 254px), 1fr));
+  grid-auto-rows: auto;
+}
+.groupDashboard .groupResourceGroups {
+  grid-template-columns: minmax(0, 1fr);
+}
+.groupLinksTitle {
+  font-size: var(--text-title-sm);
+  margin-bottom: var(--space-2);
+}
+.groupDashboard .empty {
+  padding: var(--space-3);
+  gap: var(--space-2);
+}
+.groupSide .wgContactCard {
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--space-3);
+  gap: var(--space-2);
+}
+.groupSide .wgContactHead {
+  gap: var(--space-2);
+}
+.groupSide .wgContactHead .iconTile {
+  display: none;
+}
+.groupSide .detailActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-2);
+}
+.groupSide .detailActions .btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  white-space: normal;
+}
+.groupDashboard .wgAnchorSection {
+  scroll-margin-top: 120px;
+}
+.groupMain .agriPack {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.groupArchive {
+  min-width: 0;
+}
+.groupArchive .section {
+  margin-top: var(--space-2);
+}
+.groupArchive .sectionHeading {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.groupMain .energyBriefingGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+.wgDetailPage :is(.energyHero, .adaptationHero) {
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+}
+.wgDetailPage .energyHero {
+  padding: var(--space-4);
+}
+.wgDetailPage :is(.energyHero, .adaptationHero) h1 {
+  font-size: clamp(1.75rem, 2.4vw, 2rem);
+  margin-block: var(--space-1);
+}
+.wgDetailPage :is(.adaptationLead, .energyHeroLead) {
+  font-size: var(--text-title-sm);
+  max-width: none;
+}
+.wgDetailPage .energyHeroDescription {
+  font-size: var(--text-sm);
+  margin-top: var(--space-1);
+  max-width: none;
+}
+.wgDetailPage :is(.adaptationActions, .energyHeroActions) {
+  gap: var(--space-2);
+  margin-block: var(--space-2);
+}
+.wgDetailPage .energyHeroHint {
+  margin-top: 0;
+}
+.wgDetailPage .energyHeroVisual {
+  padding: 0;
+}
+.wgDetailPage .energyLandscape {
+  height: 144px;
+}
+.wgDetailPage .adaptationField {
+  padding: var(--space-3);
+  gap: var(--space-1);
+  min-height: 0;
+}
+.wgDetailPage .adaptationField svg {
+  width: 36px;
+  height: 36px;
+}
+.wgDetailPage .adaptationField strong {
+  font-size: 1.25rem;
+}
+@container detail-page (max-width: 52rem) {
+  .groupDashboard {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .groupSide {
+    display: contents;
+  }
+  /* Phones: the group's announcements and activity come before contact
+     points, so the first announcement is on the first screen. */
+  .groupDashboard > .groupMain {
+    order: -1;
+  }
+  .groupSide :is(#wg-resources, #wg-policies) {
+    order: 2;
+  }
+  .wgDetailPage .wgSpaceAnchors {
+    display: none;
+  }
+  .wgDetailPage .wgJump {
+    display: block;
+    width: auto;
+    max-width: 100%;
+  }
+  .wgDetailPage .wgSpaceTabsRow {
+    position: static;
+  }
+  .wgDetailPage .wgSpaceActions {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .wgDetailPage .wgSwitcher {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .wgDetailPage .wgSwitcherTrigger {
+    max-width: 100%;
+  }
+}
+@container detail-page (max-width: 40rem) {
+  .wgDetailPage :is(.energyHero, .adaptationHero) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+  .wgDetailPage .energyLandscape {
+    height: 86px;
+  }
+  .wgDetailPage .adaptationField {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+  .wgDetailPage .adaptationField :is(span, p) {
+    display: none;
+  }
+  .wgDetailPage .adaptationField strong {
+    font-size: var(--text-body);
+  }
+  .wgDetailPage .wgJump {
+    width: 100%;
+  }
+  .wgDetailPage .wgSpaceTab {
+    white-space: normal;
+    min-width: 0;
+    padding-inline: var(--space-1);
+  }
+  .wgDetailPage :is(.adaptationActions, .energyHeroActions) .btn {
+    flex: 1 1 auto;
+    white-space: normal;
+  }
+}

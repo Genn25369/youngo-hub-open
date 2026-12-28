@@ -1,0 +1,33 @@
+{
+  "slug": "mgwg",
+  "name": "YOUNGO Mountains and Glaciers Working Group (MGWG)",
+  "monogram": "MGWG",
+  "focusLine": "Brings mountain and glacier issues into international climate discussions and channels youth and mountain-community perspectives into YOUNGO processes, including the GYS and SB Position Papers.",
+  "tags": ["Mountains", "Glaciers"],
+  "whatsappUrl": "https://chat.whatsapp.com/Example000000000000007?s=cl&p=a&iam=2",
+  "join": {
+    "label": "MGWG Membership Form",
+    "url": "https://forms.gle/Example0000000013",
+    "intro": "MGWG is an official YOUNGO working group, established in August 2026 by decision of the YOUNGO Council.",
+    "member": "Fill out the MGWG Membership Form.",
+    "nonMember": "Complete the YOUNGO Membership Form first, then fill out the MGWG Membership Form.",
+    "prerequisite": {
+      "label": "YOUNGO Membership Form",
+      "href": "/join"
+    }
+  },
+  "resources": [],
+  "onboarding": {
+    "presentation": [
+      "The YOUNGO Mountains and Glaciers Working Group (MGWG) is an official YOUNGO working group, established in August 2026 by decision of the YOUNGO Council. It brings mountain and glacier issues into international climate discussions and channels youth and mountain-community perspectives into YOUNGO processes, including the GYS and SB Position Papers.",
+      "Already a YOUNGO member? Fill out the MGWG Membership Form. Not yet a member? Complete the YOUNGO Membership Form first, then the MGWG Membership Form.",
+      "Write the working-group inbox at contact-73@example.org. Contact Points are not listed on the Hub yet. They will appear on the group page once their accounts are linked. The WhatsApp group opens after you complete this introduction."
+    ],
+    "rules": []
+  },
+  "directory": {
+    "roleTitle": "Mountains and Glaciers WG (MGWG)",
+    "description": "An official YOUNGO working group, established in August 2026 by decision of the YOUNGO Council. The working-group inbox is contact-73@example.org. Contact Points are not listed on the Hub yet. They will appear on the group page once their accounts are linked. Join via the MGWG Membership Form (YOUNGO membership required first).",
+    "publicEmail": "contact-73@example.org"
+  }
+}
